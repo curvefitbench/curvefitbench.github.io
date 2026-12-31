@@ -70,7 +70,6 @@ code,kbd,.mono{font-family:var(--mono)}
 .nav a{color:var(--ink-2);text-decoration:none;font-size:14.5px;padding:7px 9px;border-radius:8px;white-space:nowrap}
 .nav a:hover{color:var(--ink);background:var(--paper-2)}
 .nav a[aria-current="page"]{color:var(--ink);font-weight:600}
-.nav a.plans{color:var(--fit);font-weight:600}
 .menu-btn{display:none;margin-left:auto;background:none;border:1px solid var(--rule);color:var(--ink);border-radius:8px;padding:7px 10px;font:inherit;font-size:14px}
 @media (max-width:1240px){
   .menu-btn{display:inline-flex}
@@ -177,22 +176,6 @@ section{padding-block:clamp(56px,8vw,104px)}
 .ticks li::before{content:"";position:absolute;left:2px;top:.62em;width:12px;height:2px;background:var(--data);border-radius:2px}
 .shot{border-radius:12px;border:1px solid var(--rule);box-shadow:var(--shadow);background:var(--paper)}
 
-/* plans */
-.plans{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;align-items:stretch}
-@media (max-width:1100px){.plans{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media (max-width:620px){.plans{grid-template-columns:minmax(0,1fr)}}
-.plan{display:flex;flex-direction:column;background:var(--paper);border:1px solid var(--rule);border-radius:16px;padding:24px}
-.plan.feat{border:2px solid var(--fit);box-shadow:var(--shadow)}
-.plan .who{font-family:var(--mono);font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-3)}
-.plan h3{font-size:25px;margin:8px 0 6px;font-weight:700}
-.plan .price{font-family:var(--display);font-size:22px;font-weight:700;letter-spacing:-.01em;margin:2px 0 10px}
-.plan .price small{display:block;font-family:var(--sans);font-size:13.5px;font-weight:500;color:var(--ink-3);letter-spacing:0}
-.plan > p{color:var(--ink-2);font-size:15.5px}
-.plan ul{list-style:none;padding:0;margin:8px 0 22px;display:grid;gap:8px;font-size:15px;color:var(--ink-2)}
-.plan li{position:relative;padding-left:24px}
-.plan li::before{content:"";position:absolute;left:3px;top:.45em;width:9px;height:5px;border-left:2px solid var(--good);border-bottom:2px solid var(--good);transform:rotate(-45deg)}
-.plan .btn{margin-top:auto;justify-content:center}
-.ribbon{align-self:flex-start;font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;background:var(--fit);color:#fff;padding:3px 8px;border-radius:5px;margin-bottom:10px}
 
 /* FAQ */
 .faq{display:grid;gap:10px}
