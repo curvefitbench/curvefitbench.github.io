@@ -224,7 +224,7 @@ section{padding-block:clamp(56px,8vw,104px)}
 .more-row{display:flex;justify-content:center;margin-top:22px}
 
 /* benchmark */
-.chartcard{background:var(--paper);border:1px solid var(--rule);border-radius:14px;padding:clamp(16px,2.4vw,24px)}
+.chartcard{min-width:0;background:var(--paper);border:1px solid var(--rule);border-radius:14px;padding:clamp(16px,2.4vw,24px)}
 .chartcard h3{font-size:20px;font-weight:700;margin:0 0 4px}
 .chartcard .sub{font-size:14.5px;color:var(--ink-2);margin:0 0 12px}
 .legend{display:flex;flex-wrap:wrap;gap:16px;font-size:14px;color:var(--ink-2);margin-bottom:8px}

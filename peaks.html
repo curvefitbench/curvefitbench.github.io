@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'none'; media-src 'none'; object-src 'none'; frame-src 'none'; worker-src 'none'; manifest-src 'self'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Peak by peak: a different equation for every peak · Curve Fit Bench</title>
+<meta name="description" content="Free online peak fitting for Raman, XPS, XRD and other spectra: choose Lorentzian, Gaussian, Voigt, Fano (BWF) or your own equation separately for each peak.">
+<link rel="icon" href="assets/img/logo.svg" type="image/svg+xml">
+<link rel="canonical" href="https://curvefitbench.github.io/peaks.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Peak by peak: a different equation for every peak · Curve Fit Bench">
+<meta property="og:description" content="Free online peak fitting for Raman, XPS, XRD and other spectra: choose Lorentzian, Gaussian, Voigt, Fano (BWF) or your own equation separately for each peak.">
+<meta property="og:image" content="https://curvefitbench.github.io/assets/img/complex-fit.png">
+<meta property="og:site_name" content="Curve Fit Bench">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="author" content="Shivani Malvi, Satyajit Puhan">
+<meta name="keywords" content="curve fitting, data fitter, curve fitter, online curve fitting, online data fitting, fit data online, free curve fitting software, least squares, nonlinear fit, nonlinear regression, physics data analysis, condensed matter, materials science, spectroscopy fitting, peak fitting, BCS fit, Tauc plot, online fitting tool">
+<link rel="stylesheet" href="assets/fonts/site-fonts.css">
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="topbar">
+  <div class="wrap">
+    <span>Developed by <a href="about.html"><b>Shivani Malvi</b> &amp; <b>Satyajit Puhan</b></a></span>
+    <span class="tb-r"><a href="changelog.html"><b>New: version 1.2</b></a> · Free for research &amp; teaching · no sign-up · nothing to install</span>
+  </div>
+</div>
+<header class="site-head">
+  <div class="wrap">
+    <a class="brand" href="index.html"><img src="assets/img/logo.svg" alt="">Curve Fit Bench</a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+    <nav class="nav" id="site-nav" aria-label="Main">
+      <a href="index.html">Home</a><a href="features.html">Features</a><a href="models.html">Models</a><a href="advanced.html">Advanced</a><a href="special.html">Special cases</a><a href="benchmark.html">Benchmark</a><a href="docs.html">Docs</a><a href="about.html">About</a>
+      <a class="plans" href="plans.html">Plans &amp; licensing</a>
+      <a class="btn btn-primary btn-sm" href="app/">Launch the bench</a>
+    </nav>
+  </div>
+</header>
+<main id="main">
+<style>
+#pk{--s1:#257de0;--s2:#f47230;--s3:#00b894;--s4:#f2a600;--s5:#ee7fac;--s6:#008a17;--s7:#6a4ce2;--s8:#ec4647;padding:0 0 70px}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) #pk{--s1:#338ced;--s2:#e76624;--s3:#00a888;--s4:#d28e05;--s5:#e24d8b;--s6:#0aac23;--s7:#9887ef;--s8:#eb6263}}
+.pk-grid{display:grid;grid-template-columns:minmax(0,1fr) 390px;gap:20px;align-items:start}
+@media (max-width:1040px){.pk-grid{grid-template-columns:minmax(0,1fr)}}
+.pk-card{background:var(--paper);border:1px solid var(--rule);border-radius:14px;padding:16px;margin-bottom:20px;min-width:0}
+.pk-card h2{font-size:18px;margin:0 0 10px}
+#pk input,#pk select,#pk textarea{font:14px var(--sans);color:var(--ink);background:var(--ground);border:1px solid var(--rule);border-radius:7px;padding:6px 8px;min-width:0}
+#pk textarea{width:100%;height:92px;font:12.5px/1.45 var(--mono);resize:vertical}
+#pk input:disabled,#pk select:disabled{opacity:.5}
+#pk input[type=checkbox]{width:17px;height:17px;padding:0;margin:0;accent-color:var(--data)}
+.pk-row{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;margin-top:10px;font-size:14px;color:var(--ink-2)}
+.pk-row label{display:inline-flex;gap:7px;align-items:center}
+.pk-row input[type=text]{width:86px}.pk-row .wide input{width:180px}
+.pk-bar{display:flex;flex-wrap:wrap;gap:9px;align-items:center;margin-bottom:12px}
+#pk button{font:600 14px var(--sans);padding:8px 13px;border-radius:8px;border:1.5px solid var(--grid-strong);background:transparent;color:var(--ink);cursor:pointer}
+#pk button:hover:not(:disabled){border-color:var(--ink)}#pk button:disabled{opacity:.45;cursor:default}
+#pk button.go{background:var(--fit);border-color:var(--fit);color:#fff}
+#pk button[aria-pressed=true]{background:var(--ink);color:var(--ground)}
+.pk-msg{min-height:22px;margin:0 0 8px;font-size:14.5px;color:var(--ink-2)}.pk-msg.bad{color:var(--fit)}
+#pk-plot{position:relative}#pk-cv{width:100%;display:block;touch-action:pan-y}
+#pk-tip{position:absolute;pointer-events:none;background:var(--ink);color:var(--ground);font:12px var(--mono);padding:4px 8px;border-radius:6px;white-space:pre}
+#pk.busy{cursor:progress}#pk.busy button{pointer-events:none;opacity:.6}
+.pk-peak{border-top:1px solid var(--rule);padding:14px 0}.pk-peak:first-child{border-top:0;padding-top:0}
+.pk-head{display:flex;align-items:center;gap:8px}.pk-head select{flex:1}.pk-dot{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:6px;flex:none}
+#pk .pk-x{padding:3px 10px;font-size:17px;line-height:1.2}
+.pk-use{font-size:13px;color:var(--ink-3);margin:8px 0;line-height:1.5}.pk-use code{color:var(--ink-2);font-size:12px;overflow-wrap:anywhere}
+.pk-eq{width:100%;margin-top:9px;font-family:var(--mono)!important;font-size:13px!important}.pk-err{color:var(--fit);font-size:13px;margin:4px 0 0}
+.pk-params{display:grid;grid-template-columns:28px minmax(0,1.35fr) minmax(0,1fr) 34px minmax(0,.9fr) minmax(0,.9fr);gap:5px 6px;align-items:center;font-size:12px;color:var(--ink-3)}
+.pk-params input[type=text]{width:100%;font:12.5px var(--mono);padding:4px 6px}.pk-n{font:13px var(--mono);color:var(--ink)}.pk-e{font:12px var(--mono);color:var(--ink-2);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pk-link{display:block;font-size:13px;color:var(--ink-2);margin-top:9px}.pk-empty{color:var(--ink-3);font-size:15px;margin:0}
+.pk-stats{display:flex;flex-wrap:wrap;gap:12px 26px;margin-bottom:14px}.pk-stats b{display:block;font:600 18px var(--mono)}.pk-stats span{font-size:12.5px;color:var(--ink-3)}
+#pk table.data{font-size:13px}#pk table.data td,#pk table.data th{white-space:nowrap;padding-right:9px}#pk table.data th{letter-spacing:.03em}#pk table.data td{padding-top:8px;padding-bottom:8px}#pk input[type=file]{max-width:min(100%,270px)}.pk-row label{flex-wrap:wrap}
+</style>
+<section class="page-hero" style="padding-bottom:26px">
+  <div class="wrap">
+    <span class="eyebrow"><a href="special.html">Special cases</a></span>
+    <h1>A different equation for every peak</h1>
+    <p class="lead">For Raman and other spectra. Find the peaks, choose an equation for each one, and fit them all together with the baseline. Your data stay on your computer.</p>
+  </div>
+</section>
+<div id="pk"><div class="wrap">
+  <div class="pk-card">
+    <h2>Spectrum</h2>
+    <label class="skip" for="pk-text">Data</label>
+    <textarea id="pk-text" spellcheck="false" placeholder="Paste two columns: x and y. A third column can hold the error on y."></textarea>
+    <div class="pk-row">
+      <button type="button" id="pk-load">Use this data</button>
+      <label>or a file <input type="file" id="pk-file" accept=".txt,.csv,.dat,.tsv,.asc,.xy,text/plain"></label>
+      <label>or an example <select id="pk-ex"><option value="">choose…</option><option value="carbon">Disordered carbon, Raman</option><option value="silicon">Silicon film, Raman</option><option value="tube">Metallic nanotube G band, Raman</option><option value="xps">Carbon 1s, XPS</option></select></label>
+    </div>
+    <div class="pk-row">
+      <label>x from <input type="text" inputmode="decimal" id="pk-x0" placeholder="start"></label><label>to <input type="text" inputmode="decimal" id="pk-x1" placeholder="end"></label>
+      <label>Baseline <select id="pk-base"></select></label>
+      <label><input type="checkbox" id="pk-sig" disabled> third column is the error on y</label>
+      <label class="wide">x label <input type="text" id="pk-xl" value="Raman shift (cm⁻¹)"></label><label class="wide">y label <input type="text" id="pk-yl" value="Intensity"></label>
+    </div>
+  </div>
+  <div class="pk-grid">
+    <div>
+      <div class="pk-card">
+        <div class="pk-bar">
+          <button type="button" id="pk-find">Find peaks</button>
+          <span class="pk-row" style="margin:0"><label>up to <input type="text" inputmode="numeric" id="pk-max" value="6" style="width:44px"></label><label>new peaks are <select id="pk-shape"></select></label></span>
+          <button type="button" id="pk-add" aria-pressed="false">Add a peak</button>
+          <button type="button" id="pk-suggest">Suggest equations</button>
+          <button type="button" id="pk-undo" disabled>Undo</button>
+          <button type="button" id="pk-fit" class="go">Fit</button>
+        </div>
+        <p class="pk-msg" id="pk-msg" role="status"></p>
+        <div id="pk-plot"><canvas id="pk-cv" role="img" aria-label="Spectrum with the fitted curve, each peak and the residuals"></canvas><div id="pk-tip" hidden></div></div>
+        <p class="pk-use">Black line: total fit (dashed until fitted). Dashed grey: baseline. Drag a numbered circle to move a peak.</p>
+      </div>
+      <div class="pk-card"><h2>Result</h2><div id="pk-res"></div>
+        <div class="pk-row"><button type="button" id="pk-par" disabled>Save parameters (CSV)</button><button type="button" id="pk-csv" disabled>Save curves (CSV)</button><button type="button" id="pk-tex" disabled>Copy LaTeX table</button><button type="button" id="pk-png" disabled>Save figure (PNG)</button></div>
+      </div>
+    </div>
+    <div class="pk-card"><h2>Peaks and their equations</h2><p class="pk-use" style="margin-top:0"><code>u = 2(x − x0)/w</code>, h height at x0, w full width at half maximum of the symmetric part.</p><div id="pk-list"></div></div>
+  </div>
+</div></div>
+</main>
+<footer class="site-foot">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <a class="brand" href="index.html"><img src="assets/img/logo.svg" alt="">Curve Fit Bench</a>
+        <p style="margin-top:12px;max-width:40ch">Least-squares curve fitting for physicists and materials scientists. Runs in your browser; your data never leaves your computer.</p>
+      </div>
+      <div><h4>Product</h4><a href="app/">Launch the bench</a><a href="features.html">Features</a><a href="models.html">Model library</a><a href="advanced.html">Advanced equations</a><a href="special.html">Special cases</a><a href="benchmark.html">Benchmark</a><a href="changelog.html">What’s new in 1.2</a></div>
+      <div><h4>Learn</h4><a href="docs.html">Documentation</a><a href="assets/curve-fit-bench-manual.pdf">Manual (PDF)</a><a href="about.html#cite">How to cite</a><a href="about.html#licence">Licence</a></div>
+      <div><h4>Work with us</h4><a href="plans.html">Plans &amp; licensing</a><a href="plans.html#sponsor">Sponsor development</a><a href="mailto:puhansatyajit@gmail.com?subject=Curve%20Fit%20Bench%20-%20custom%20model">Request a model</a><a href="about.html">About the authors</a></div>
+    </div>
+    <div class="foot-legal">
+      <span>© 2026 Shivani Malvi &amp; Satyajit Puhan. Free to use for research and teaching; modification and redistribution need written permission (<a href="about.html#licence">licence</a>).</span>
+      <span><a href="mailto:puhansatyajit@gmail.com">puhansatyajit@gmail.com</a></span>
+    </div>
+  </div>
+</footer>
+<script src="assets/peaks.js" defer></script>
+<script src="assets/site.js" defer></script>
+</body>
+</html>

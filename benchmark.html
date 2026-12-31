@@ -25,7 +25,7 @@
 <div class="topbar">
   <div class="wrap">
     <span>Developed by <a href="about.html"><b>Shivani Malvi</b> &amp; <b>Satyajit Puhan</b></a></span>
-    <span class="tb-r">Free for research &amp; teaching · no sign-up · nothing to install</span>
+    <span class="tb-r"><a href="changelog.html"><b>New: version 1.2</b></a> · Free for research &amp; teaching · no sign-up · nothing to install</span>
   </div>
 </div>
 <header class="site-head">
@@ -33,7 +33,7 @@
     <a class="brand" href="index.html"><img src="assets/img/logo.svg" alt="">Curve Fit Bench</a>
     <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
     <nav class="nav" id="site-nav" aria-label="Main">
-      <a href="index.html">Home</a><a href="features.html">Features</a><a href="models.html">Models</a><a href="benchmark.html" aria-current="page">Benchmark</a><a href="docs.html">Docs</a><a href="about.html">About</a>
+      <a href="index.html">Home</a><a href="features.html">Features</a><a href="models.html">Models</a><a href="advanced.html">Advanced</a><a href="special.html">Special cases</a><a href="benchmark.html" aria-current="page">Benchmark</a><a href="docs.html">Docs</a><a href="about.html">About</a>
       <a class="plans" href="plans.html">Plans &amp; licensing</a>
       <a class="btn btn-primary btn-sm" href="app/">Launch the bench</a>
     </nav>
@@ -68,6 +68,20 @@
       <h3>The same results as a table</h3>
       <p class="sub">Each dataset has σ<sub>y</sub>; the noiseless truth was never shown to the fitter.</p>
       <div class="tbl-wrap"><table class="data"><thead><tr><th>Dataset</th><th class="n">Before</th><th class="n">Now</th></tr></thead><tbody><tr><td>Multi-scale resonance</td><td class="n bad">5.71</td><td class="n ok">1.04</td></tr><tr><td>Two overlapping resonances</td><td class="n bad">5.43</td><td class="n ok">0.96</td></tr><tr><td>Threshold cusp + oscillations</td><td class="n bad">8.21</td><td class="n ok">1.18</td></tr><tr><td>Log-periodic power law</td><td class="n bad">217</td><td class="n ok">1.10</td></tr><tr><td>Fano interference</td><td class="n bad">36.9</td><td class="n ok">1.13</td></tr><tr><td>Damped chirp</td><td class="n bad">4.68</td><td class="n ok">0.93</td></tr><tr><td>Double sigmoid + dip</td><td class="n bad">4.04</td><td class="n ok">0.97</td></tr><tr><td>Broad peak + narrow spike</td><td class="n bad">3.35</td><td class="n ok">1.21</td></tr><tr><td>Rational crossover + ripple</td><td class="n bad">43.6</td><td class="n ok">1.04</td></tr><tr><td>Hard composite</td><td class="n bad">5.07</td><td class="n ok">1.05</td></tr></tbody></table></div>
+    </div>
+  </div>
+</section>
+<section id="nist">
+  <div class="wrap" style="display:grid;gap:24px">
+    <div class="sec-head" style="margin-bottom:0">
+      <span class="eyebrow">Certified problems · version 1.2</span>
+      <h2>26 of 26 NIST reference fits.</h2>
+      <p>The US National Institute of Standards and Technology publishes <a href="https://www.itl.nist.gov/div898/strd/nls/nls_main.shtml" rel="noopener noreferrer">nonlinear fitting problems</a> with certified answers, many chosen because software gets them wrong. The bench solves all 26 that have a single x variable, from both official starting points, the first of which is deliberately far away.</p>
+    </div>
+    <div class="chartcard">
+      <h3>Matching digits in the worst parameter</h3>
+      <p class="sub">6.0 means every parameter agrees with the certified value to about one part in a million. The 27th problem, Nelson, has two x variables and is outside what the bench fits.</p>
+      <div class="tbl-wrap"><table class="data"><thead><tr><th>Problem</th><th>NIST difficulty</th><th class="n">Points</th><th class="n">Parameters</th><th class="n">Start 1</th><th class="n">Start 2</th></tr></thead><tbody><tr><td>Chwirut1</td><td>Lower</td><td class="n">214</td><td class="n">3</td><td class="n ok">7.1</td><td class="n ok">7.3</td></tr><tr><td>Chwirut2</td><td>Lower</td><td class="n">54</td><td class="n">3</td><td class="n ok">7.0</td><td class="n ok">6.9</td></tr><tr><td>DanWood</td><td>Lower</td><td class="n">6</td><td class="n">2</td><td class="n ok">9.5</td><td class="n ok">8.7</td></tr><tr><td>Gauss1</td><td>Lower</td><td class="n">250</td><td class="n">8</td><td class="n ok">8.2</td><td class="n ok">8.7</td></tr><tr><td>Gauss2</td><td>Lower</td><td class="n">250</td><td class="n">8</td><td class="n ok">8.3</td><td class="n ok">8.1</td></tr><tr><td>Lanczos3</td><td>Lower</td><td class="n">24</td><td class="n">6</td><td class="n ok">6.9</td><td class="n ok">6.8</td></tr><tr><td>Misra1a</td><td>Lower</td><td class="n">14</td><td class="n">2</td><td class="n ok">9.7</td><td class="n ok">10.1</td></tr><tr><td>Misra1b</td><td>Lower</td><td class="n">14</td><td class="n">2</td><td class="n ok">10.0</td><td class="n ok">11.0</td></tr><tr><td>ENSO</td><td>Average</td><td class="n">168</td><td class="n">9</td><td class="n ok">4.9</td><td class="n ok">4.9</td></tr><tr><td>Gauss3</td><td>Average</td><td class="n">250</td><td class="n">8</td><td class="n ok">9.3</td><td class="n ok">9.0</td></tr><tr><td>Hahn1</td><td>Average</td><td class="n">236</td><td class="n">7</td><td class="n ok">6.6</td><td class="n ok">6.5</td></tr><tr><td>Kirby2</td><td>Average</td><td class="n">151</td><td class="n">5</td><td class="n ok">7.5</td><td class="n ok">8.1</td></tr><tr><td>Lanczos1</td><td>Average</td><td class="n">24</td><td class="n">6</td><td class="n ok">10.6</td><td class="n ok">10.6</td></tr><tr><td>Lanczos2</td><td>Average</td><td class="n">24</td><td class="n">6</td><td class="n ok">8.1</td><td class="n ok">7.7</td></tr><tr><td>MGH17</td><td>Average</td><td class="n">33</td><td class="n">5</td><td class="n ok">7.7</td><td class="n ok">7.5</td></tr><tr><td>Misra1c</td><td>Average</td><td class="n">14</td><td class="n">2</td><td class="n ok">9.8</td><td class="n ok">8.2</td></tr><tr><td>Misra1d</td><td>Average</td><td class="n">14</td><td class="n">2</td><td class="n ok">10.4</td><td class="n ok">8.3</td></tr><tr><td>Roszman1</td><td>Average</td><td class="n">25</td><td class="n">4</td><td class="n ok">7.3</td><td class="n ok">7.0</td></tr><tr><td>Bennett5</td><td>Higher</td><td class="n">154</td><td class="n">3</td><td class="n ok">7.7</td><td class="n ok">6.7</td></tr><tr><td>BoxBOD</td><td>Higher</td><td class="n">6</td><td class="n">2</td><td class="n ok">7.6</td><td class="n ok">8.0</td></tr><tr><td>Eckerle4</td><td>Higher</td><td class="n">35</td><td class="n">3</td><td class="n ok">9.1</td><td class="n ok">9.4</td></tr><tr><td>MGH09</td><td>Higher</td><td class="n">11</td><td class="n">4</td><td class="n ok">5.8</td><td class="n ok">6.4</td></tr><tr><td>MGH10</td><td>Higher</td><td class="n">16</td><td class="n">3</td><td class="n ok">9.8</td><td class="n ok">8.9</td></tr><tr><td>Rat42</td><td>Higher</td><td class="n">9</td><td class="n">3</td><td class="n ok">8.1</td><td class="n ok">8.0</td></tr><tr><td>Rat43</td><td>Higher</td><td class="n">15</td><td class="n">4</td><td class="n ok">6.9</td><td class="n ok">7.3</td></tr><tr><td>Thurber</td><td>Higher</td><td class="n">37</td><td class="n">7</td><td class="n ok">6.1</td><td class="n ok">6.7</td></tr></tbody></table></div>
     </div>
   </div>
 </section>
@@ -112,7 +126,7 @@
         <a class="brand" href="index.html"><img src="assets/img/logo.svg" alt="">Curve Fit Bench</a>
         <p style="margin-top:12px;max-width:40ch">Least-squares curve fitting for physicists and materials scientists. Runs in your browser; your data never leaves your computer.</p>
       </div>
-      <div><h4>Product</h4><a href="app/">Launch the bench</a><a href="features.html">Features</a><a href="models.html">Model library</a><a href="benchmark.html">Benchmark</a></div>
+      <div><h4>Product</h4><a href="app/">Launch the bench</a><a href="features.html">Features</a><a href="models.html">Model library</a><a href="advanced.html">Advanced equations</a><a href="special.html">Special cases</a><a href="benchmark.html">Benchmark</a><a href="changelog.html">What’s new in 1.2</a></div>
       <div><h4>Learn</h4><a href="docs.html">Documentation</a><a href="assets/curve-fit-bench-manual.pdf">Manual (PDF)</a><a href="about.html#cite">How to cite</a><a href="about.html#licence">Licence</a></div>
       <div><h4>Work with us</h4><a href="plans.html">Plans &amp; licensing</a><a href="plans.html#sponsor">Sponsor development</a><a href="mailto:puhansatyajit@gmail.com?subject=Curve%20Fit%20Bench%20-%20custom%20model">Request a model</a><a href="about.html">About the authors</a></div>
     </div>

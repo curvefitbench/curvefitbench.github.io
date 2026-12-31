@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'none'; media-src 'none'; object-src 'none'; frame-src 'none'; worker-src 'none'; manifest-src 'self'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Special cases · Curve Fit Bench</title>
+<meta name="description" content="Separate tools for problems the main bench does not cover, such as fitting each peak of a Raman spectrum with its own equation.">
+<link rel="icon" href="assets/img/logo.svg" type="image/svg+xml">
+<link rel="canonical" href="https://curvefitbench.github.io/special.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Special cases · Curve Fit Bench">
+<meta property="og:description" content="Separate tools for problems the main bench does not cover, such as fitting each peak of a Raman spectrum with its own equation.">
+<meta property="og:image" content="https://curvefitbench.github.io/assets/img/complex-fit.png">
+<meta property="og:site_name" content="Curve Fit Bench">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="author" content="Shivani Malvi, Satyajit Puhan">
+<meta name="keywords" content="curve fitting, data fitter, curve fitter, online curve fitting, online data fitting, fit data online, free curve fitting software, least squares, nonlinear fit, nonlinear regression, physics data analysis, condensed matter, materials science, spectroscopy fitting, peak fitting, BCS fit, Tauc plot, online fitting tool">
+<link rel="stylesheet" href="assets/fonts/site-fonts.css">
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="topbar">
+  <div class="wrap">
+    <span>Developed by <a href="about.html"><b>Shivani Malvi</b> &amp; <b>Satyajit Puhan</b></a></span>
+    <span class="tb-r"><a href="changelog.html"><b>New: version 1.2</b></a> · Free for research &amp; teaching · no sign-up · nothing to install</span>
+  </div>
+</div>
+<header class="site-head">
+  <div class="wrap">
+    <a class="brand" href="index.html"><img src="assets/img/logo.svg" alt="">Curve Fit Bench</a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+    <nav class="nav" id="site-nav" aria-label="Main">
+      <a href="index.html">Home</a><a href="features.html">Features</a><a href="models.html">Models</a><a href="advanced.html">Advanced</a><a href="special.html" aria-current="page">Special cases</a><a href="benchmark.html">Benchmark</a><a href="docs.html">Docs</a><a href="about.html">About</a>
+      <a class="plans" href="plans.html">Plans &amp; licensing</a>
+      <a class="btn btn-primary btn-sm" href="app/">Launch the bench</a>
+    </nav>
+  </div>
+</header>
+<main id="main">
+<section class="page-hero">
+  <div class="wrap">
+    <span class="eyebrow">Special cases</span>
+    <h1>Some data need their own tool.</h1>
+    <p class="lead">The bench looks for one law behind a curve. These pages are for problems that work differently, kept separate so the bench stays simple.</p>
+  </div>
+</section>
+<section>
+  <div class="wrap">
+    <div class="feature">
+      <div class="txt">
+        <span class="eyebrow">Raman, XPS, XRD, infrared</span>
+        <h3><a href="peaks.html">A different equation for every peak</a></h3>
+        <p>In a real spectrum the peaks are rarely all alike. One phonon is Lorentzian, a disordered band next to it is Gaussian, and a mode coupled to electrons is a Fano line. Here you choose the equation of each peak yourself, or type your own, and everything is fitted together with the baseline.</p>
+        <ul class="ticks"><li>Eleven peak shapes plus your own equation, chosen peak by peak</li><li>Hold a value, limit it, or give two peaks the same width</li><li>Position, width, height, area and area ratios such as I<sub>D</sub>/I<sub>G</sub>, with errors</li></ul>
+        <div class="btn-row" style="margin-top:18px"><a class="btn btn-primary" href="peaks.html">Open peak by peak</a></div>
+      </div>
+      <img class="shot" src="assets/img/peaks.png" alt="Simulated Raman spectrum of disordered carbon fitted with Lorentzian, Gaussian and Fano peaks on one baseline" loading="lazy">
+    </div>
+    <p class="muted" style="margin-top:32px">Is there a case you need? <a href="mailto:puhansatyajit@gmail.com?subject=Curve%20Fit%20Bench%20-%20special%20case">Write to us</a>.</p>
+  </div>
+</section>
+</main>
+<footer class="site-foot">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <a class="brand" href="index.html"><img src="assets/img/logo.svg" alt="">Curve Fit Bench</a>
+        <p style="margin-top:12px;max-width:40ch">Least-squares curve fitting for physicists and materials scientists. Runs in your browser; your data never leaves your computer.</p>
+      </div>
+      <div><h4>Product</h4><a href="app/">Launch the bench</a><a href="features.html">Features</a><a href="models.html">Model library</a><a href="advanced.html">Advanced equations</a><a href="special.html">Special cases</a><a href="benchmark.html">Benchmark</a><a href="changelog.html">What’s new in 1.2</a></div>
+      <div><h4>Learn</h4><a href="docs.html">Documentation</a><a href="assets/curve-fit-bench-manual.pdf">Manual (PDF)</a><a href="about.html#cite">How to cite</a><a href="about.html#licence">Licence</a></div>
+      <div><h4>Work with us</h4><a href="plans.html">Plans &amp; licensing</a><a href="plans.html#sponsor">Sponsor development</a><a href="mailto:puhansatyajit@gmail.com?subject=Curve%20Fit%20Bench%20-%20custom%20model">Request a model</a><a href="about.html">About the authors</a></div>
+    </div>
+    <div class="foot-legal">
+      <span>© 2026 Shivani Malvi &amp; Satyajit Puhan. Free to use for research and teaching; modification and redistribution need written permission (<a href="about.html#licence">licence</a>).</span>
+      <span><a href="mailto:puhansatyajit@gmail.com">puhansatyajit@gmail.com</a></span>
+    </div>
+  </div>
+</footer>
+<script src="assets/site.js" defer></script>
+</body>
+</html>

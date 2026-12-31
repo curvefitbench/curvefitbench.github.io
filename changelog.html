@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'none'; media-src 'none'; object-src 'none'; frame-src 'none'; worker-src 'none'; manifest-src 'self'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>What’s new · Curve Fit Bench</title>
+<meta name="description" content="What is new in Curve Fit Bench 1.2: errors on x, asymmetric errors, confidence band, NIST-checked fits.">
+<link rel="icon" href="assets/img/logo.svg" type="image/svg+xml">
+<link rel="canonical" href="https://curvefitbench.github.io/changelog.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="What’s new · Curve Fit Bench">
+<meta property="og:description" content="What is new in Curve Fit Bench 1.2: errors on x, asymmetric errors, confidence band, NIST-checked fits.">
+<meta property="og:image" content="https://curvefitbench.github.io/assets/img/complex-fit.png">
+<meta property="og:site_name" content="Curve Fit Bench">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="author" content="Shivani Malvi, Satyajit Puhan">
+<meta name="keywords" content="curve fitting, data fitter, curve fitter, online curve fitting, online data fitting, fit data online, free curve fitting software, least squares, nonlinear fit, nonlinear regression, physics data analysis, condensed matter, materials science, spectroscopy fitting, peak fitting, BCS fit, Tauc plot, online fitting tool">
+<link rel="stylesheet" href="assets/fonts/site-fonts.css">
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="topbar">
+  <div class="wrap">
+    <span>Developed by <a href="about.html"><b>Shivani Malvi</b> &amp; <b>Satyajit Puhan</b></a></span>
+    <span class="tb-r"><a href="changelog.html"><b>New: version 1.2</b></a> · Free for research &amp; teaching · no sign-up · nothing to install</span>
+  </div>
+</div>
+<header class="site-head">
+  <div class="wrap">
+    <a class="brand" href="index.html"><img src="assets/img/logo.svg" alt="">Curve Fit Bench</a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+    <nav class="nav" id="site-nav" aria-label="Main">
+      <a href="index.html">Home</a><a href="features.html">Features</a><a href="models.html">Models</a><a href="advanced.html">Advanced</a><a href="special.html">Special cases</a><a href="benchmark.html">Benchmark</a><a href="docs.html">Docs</a><a href="about.html">About</a>
+      <a class="plans" href="plans.html">Plans &amp; licensing</a>
+      <a class="btn btn-primary btn-sm" href="app/">Launch the bench</a>
+    </nav>
+  </div>
+</header>
+<main id="main">
+<section class="page-hero">
+  <div class="wrap">
+    <span class="eyebrow">What’s new</span>
+    <h1>Version 1.2</h1>
+    <p class="lead">29 December 2026. Better error analysis, errors on x, more reliable typed fits, and several corrections. The bench is still free and your data still never leaves your computer.</p>
+    <div class="btn-row" style="margin-top:22px"><a class="btn btn-primary" href="app/">Open version 1.2</a><a class="btn btn-ghost" href="benchmark.html#nist">See the tests</a></div>
+  </div>
+</section>
+<section>
+  <div class="wrap narrow"><div class="prose">
+    <h2>New</h2>
+    <ul>
+      <li><b><a href="advanced.html">Advanced equations</a>.</b> 177 more equations, from particle physics to biology, each with starting values, limits and a link that opens it in the bench. They use new built-in functions: Bessel J, I and K, elliptic integrals, the exponential integral, the Dawson function and the incomplete gamma function.</li>
+      <li><b><a href="special.html">Special cases</a>.</b> A separate section for problems with their own rules. The first: <a href="peaks.html">a different equation for every peak</a>, for Raman and other spectra.</li>
+      <li><b>Errors on x.</b> A σ<sub>x</sub> column, combined with σ<sub>y</sub> through the slope of the curve and drawn as horizontal error bars.</li>
+      <li><b>Errors in detail.</b> The correlation matrix, and asymmetric errors found by moving each parameter and refitting the rest.</li>
+      <li><b>95% confidence band</b> on the plot, and a <b>p-value</b> when σ is given.</li>
+      <li><b>Save Python script, copy LaTeX table, save CSV.</b></li>
+      <li><b>Decimal commas</b> (1,5 for 1.5) are recognised in files that separate columns another way.</li>
+    </ul>
+    <h2>More reliable</h2>
+    <ul>
+      <li>All 26 single-variable NIST reference problems are now solved from both starting points. Version 1.1 missed three from the far one: MGH10, MGH17 and Bennett5.</li>
+      <li>Typed equations use the peak finder and solve heights and backgrounds exactly at every restart, so overlapping peaks are found without starting values. Simple equations finish several times faster.</li>
+      <li>A width that could equally be −0.8 or 0.8 is reported as 0.8.</li>
+      <li>erf and erfc are now exact to double precision.</li>
+    </ul>
+    <h2>Corrected</h2>
+    <p>These could affect a number you already have:</p>
+    <ul>
+      <li>The automatic search sometimes set aside the right curve when it was steep or oscillated fast, and chose a much worse one. It now takes such a curve back when nothing else fits.</li>
+      <li>A column named like <code>sigma_x</code> or <code>x_err</code> was taken for the error on y.</li>
+      <li>When a file was split into two datasets, or a loop into two branches, the second one was fitted without its σ.</li>
+      <li>AICc and BIC ignored the weights. They now follow the same χ² as the fit. The default ranking, by reduced χ², was not affected.</li>
+      <li>With outlier rejection on, χ²/ν still counted the rejected points in ν.</li>
+      <li>In My equations, the automatic comparison curve was not updated after the fit range or background changed.</li>
+    </ul>
+  </div></div>
+</section>
+</main>
+<footer class="site-foot">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <a class="brand" href="index.html"><img src="assets/img/logo.svg" alt="">Curve Fit Bench</a>
+        <p style="margin-top:12px;max-width:40ch">Least-squares curve fitting for physicists and materials scientists. Runs in your browser; your data never leaves your computer.</p>
+      </div>
+      <div><h4>Product</h4><a href="app/">Launch the bench</a><a href="features.html">Features</a><a href="models.html">Model library</a><a href="advanced.html">Advanced equations</a><a href="special.html">Special cases</a><a href="benchmark.html">Benchmark</a><a href="changelog.html">What’s new in 1.2</a></div>
+      <div><h4>Learn</h4><a href="docs.html">Documentation</a><a href="assets/curve-fit-bench-manual.pdf">Manual (PDF)</a><a href="about.html#cite">How to cite</a><a href="about.html#licence">Licence</a></div>
+      <div><h4>Work with us</h4><a href="plans.html">Plans &amp; licensing</a><a href="plans.html#sponsor">Sponsor development</a><a href="mailto:puhansatyajit@gmail.com?subject=Curve%20Fit%20Bench%20-%20custom%20model">Request a model</a><a href="about.html">About the authors</a></div>
+    </div>
+    <div class="foot-legal">
+      <span>© 2026 Shivani Malvi &amp; Satyajit Puhan. Free to use for research and teaching; modification and redistribution need written permission (<a href="about.html#licence">licence</a>).</span>
+      <span><a href="mailto:puhansatyajit@gmail.com">puhansatyajit@gmail.com</a></span>
+    </div>
+  </div>
+</footer>
+<script src="assets/site.js" defer></script>
+</body>
+</html>

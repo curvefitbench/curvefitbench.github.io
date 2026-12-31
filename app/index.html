@@ -20,7 +20,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-S9tGZ87/fOfjZ4HCrhvB4RHyNUd9Lox5wQlXQcC8Kr4='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'none'; media-src 'none'; object-src 'none'; frame-src 'none'; worker-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-mGeVefuTMIi5ROMbuX6vrDGU5WrfpL1qrvy5DieTV+A='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'none'; media-src 'none'; object-src 'none'; frame-src 'none'; worker-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="copyright" content="Copyright (c) 2026 Satyajit Puhan (SIBI). Free to use; modification and redistribution require permission.">
 <meta name="description" content="Free online data fitter and curve fitting tool: paste x, y data and fit 440+ physical models by nonlinear least squares, with automatic model selection, uncertainties and χ². Runs in your browser, nothing to install.">
@@ -177,6 +177,16 @@ header.masthead{
 .credit-top{
   font-family:var(--mono);font-size:12px;color:var(--ink-3);letter-spacing:.02em;
 }
+.ver{font-family:var(--mono);font-size:12px;font-weight:500;letter-spacing:.04em;vertical-align:middle;color:var(--ink-3);border:1px solid var(--rule);border-radius:4px;padding:2px 7px;text-decoration:none}
+.ver:hover{border-color:var(--data);color:var(--ink-2)}
+.v12bar{gap:8px;border-top:1px solid var(--rule-soft)}
+.v12bar .physbar-l{margin-right:6px}
+#diagbox{padding:12px 18px 16px;border-top:1px solid var(--rule-soft);overflow-x:auto}
+#diagbox h4{margin:4px 0 6px;font-size:12.5px;color:var(--ink-2)}
+#diagbox table{border-collapse:collapse;font-family:var(--mono);font-size:12px;font-variant-numeric:tabular-nums;margin-bottom:12px;width:auto;min-width:0}
+#diagbox th,#diagbox td{padding:4px 10px;border:1px solid var(--rule-soft);text-align:right;white-space:nowrap}
+#diagbox th{color:var(--ink-3);font-weight:500;text-transform:none;letter-spacing:0}
+#diagbox p{margin:0 0 10px;font-size:12px;color:var(--ink-3);max-width:80ch}
 .credit-top b{color:var(--ink);font-weight:600;letter-spacing:.04em}
 .mast-right .btn{padding:3px 10px}
 .btn.arm{background:var(--warn);border-color:var(--warn);color:#fff;font-weight:500}
@@ -225,7 +235,7 @@ select{
   background:var(--surface-2);border:1px solid var(--rule);border-radius:6px;
   padding:5px 7px;font-family:var(--mono);font-size:12px;width:100%;
 }
-.cols{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(52px,1fr));gap:7px}
 .cols label{font-family:var(--mono);font-size:10.5px;color:var(--ink-3);letter-spacing:.06em;text-transform:uppercase;display:block;margin-bottom:3px}
 .cols2{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-top:7px}
 .cols2 label{font-family:var(--mono);font-size:10.5px;color:var(--ink-3);letter-spacing:.06em;text-transform:uppercase;display:block;margin-bottom:3px}
@@ -695,7 +705,7 @@ footer.foot code{font-family:var(--mono);color:var(--ink-2)}
 <div class="wrap">
   <header class="masthead">
     <div class="brand">
-      <h1>Curve Fit Bench</h1>
+      <h1>Curve Fit Bench <a class="ver" href="../changelog.html" title="what is new in this version">1.2</a></h1>
       <p>A free online curve fitter and data fitter. Drop in <em>x, y</em> (and σ<sub>y</sub> if you have it). Either let the bench search every model family for the lowest reduced χ², or type your own equations and have those fitted — both print the functional form with parameters, uncertainties and χ².</p>
     </div>
     <div class="mast-right">
@@ -735,7 +745,8 @@ footer.foot code{font-family:var(--mono);color:var(--ink-2)}
           <div class="cols">
             <div><label for="colx">x</label><select id="colx"></select></div>
             <div><label for="coly">y</label><select id="coly"></select></div>
-            <div><label for="cols">σ<sub>y</sub></label><select id="colsig"></select></div>
+            <div><label for="colsig">σ<sub>y</sub></label><select id="colsig"></select></div>
+            <div><label for="colsigx" title="error on x, carried into the fit through the slope of the curve">σ<sub>x</sub></label><select id="colsigx"></select></div>
             <div><label for="coly2" title="fit a second y column against the same x, side by side">y&#8322;</label><select id="coly2"></select></div>
           </div>
           <div class="field" id="grpfield" style="margin-top:10px" hidden>
@@ -926,6 +937,7 @@ footer.foot code{font-family:var(--mono);color:var(--ink-2)}
             <button class="tg" id="tg-err" aria-pressed="true">error bars</button>
             <button class="tg" id="tg-res" aria-pressed="true">residuals</button>
             <button class="tg" id="tg-connect" aria-pressed="false">connect</button>
+            <button class="tg" id="tg-band" aria-pressed="false" title="where the true curve lies with 95% confidence, if the model is right">95% band</button>
             <button class="tg" id="tg-comp" aria-pressed="false">components</button>
             <button class="tg" id="tg-only" aria-pressed="false" title="hide every other curve — the best fit, overlays and the physics model — and show only the model selected in the table">only selected curve</button>
             <button class="tg" id="tg-stats" aria-pressed="false" title="print the fit results (χ², χ²/ν, R², parameters …) inside the plot">stats on plot</button>
@@ -2465,7 +2477,7 @@ async function runFits(data, options) {
           chi2: f.chi2, nu: nu, redChi2: f.chi2 / nu, chi2PerN: f.chi2 / n,
           form: 'y = ' + substituteExpr(cand.pr.e, {}),
           formula: 'y = ' + substituteExpr(cand.pr.e, map),
-          note: cand.pr.note,
+          note: cand.pr.note, expr: cand.pr.e, bounds: { lo: f.eq.lo, hi: f.eq.hi },
           evaluate: f.evaluate, components: f.components, withParams: f.withParams
         });
 
@@ -2597,7 +2609,7 @@ async function runFits(data, options) {
             + (pk.length === 1 ? '' : 's') : undefined,
           k: f.k, kEff: f.k + Math.log2(Math.max(pk.length, 2)),
           redChi2Eff: f.chi2 / Math.max(n - f.k - Math.log2(Math.max(pk.length, 2)), 1),
-          searched: 0, params: f.names, p: f.p, errs: f.errs,
+          searched: 0, params: f.names, p: f.p, errs: f.errs, expr: line.split(';')[0], bounds: { lo: f.eq.lo, hi: f.eq.hi },
           chi2: f.chi2, nu: nu, redChi2: f.chi2 / nu, chi2PerN: f.chi2 / n,
           form: 'y = ' + substituteExpr(line.split(';')[0], {}),
           formula: 'y = ' + substituteExpr(line.split(';')[0], map),
@@ -2663,6 +2675,7 @@ async function runFits(data, options) {
                   + '— tried because that one was still outside the noise',
                 k: fp.k, kEff: fp.k + Math.log2(Math.max(pk.length, 2)),
                 redChi2Eff: fp.chi2 / Math.max(n - fp.k - Math.log2(Math.max(pk.length, 2)), 1),
+                expr: ln2.split(';')[0], bounds: { lo: fp.eq.lo, hi: fp.eq.hi },
                 searched: 0, params: fp.names, p: fp.p, errs: fp.errs,
                 chi2: fp.chi2, nu: nuP, redChi2: fp.chi2 / nuP, chi2PerN: fp.chi2 / n,
                 form: 'y = ' + substituteExpr(ln2.split(';')[0], {}),
@@ -2763,6 +2776,7 @@ async function runFits(data, options) {
               + 'measured position, baseline and the two half-widths',
           k: fs.k, kEff: fs.k + selCost,
           redChi2Eff: fs.chi2 / Math.max(n - fs.k - selCost, 1),
+          expr: cd.eq, bounds: { lo: fs.eq.lo, hi: fs.eq.hi },
           searched: 0, params: fs.names, p: fs.p, errs: fs.errs,
           chi2: fs.chi2, nu: nuS, redChi2: fs.chi2 / nuS, chi2PerN: fs.chi2 / n,
           form: 'y = ' + substituteExpr(cd.eq, {}),
@@ -2853,6 +2867,7 @@ async function runFits(data, options) {
                   + 'seeded there and fitted together with the measured band accounts for it',
               k: f2.k, kEff: f2.k + selCost,
               redChi2Eff: f2.chi2 / Math.max(n - f2.k - selCost, 1),
+              expr: eq, bounds: { lo: f2.eq.lo, hi: f2.eq.hi },
               searched: 0, params: f2.names, p: f2.p, errs: f2.errs,
               chi2: f2.chi2, nu: nu2, redChi2: f2.chi2 / nu2, chi2PerN: f2.chi2 / n,
               form: 'y = ' + substituteExpr(eq, {}),
@@ -2912,7 +2927,6 @@ async function runFits(data, options) {
   for (const r of out) {
     if ((scoreSeen++ & 3) === 0) await breathe();
     residualStats(r, x, y, sstot, ord);
-    const ssres = r.__ssres;
     // How far the curve sits from the points, measured in the data's own noise.
     // This is the number that says whether a fit is any good in absolute terms
     // when there is no sigma column to judge it by.
@@ -2924,8 +2938,7 @@ async function runFits(data, options) {
     r.structured = Number.isFinite(r.runsZ) && r.runsZ < -4
                 && Number.isFinite(r.misfit) && r.misfit > 1.5;
     const ke = penalize ? r.kEff : r.k;
-    r.aicc = n * Math.log(Math.max(ssres / n, 1e-300)) + 2 * ke + (2 * ke * (ke + 1)) / Math.max(n - ke - 1, 1);
-    r.bic = n * Math.log(Math.max(ssres / n, 1e-300)) + ke * Math.log(n);
+    Object.assign(r, scoreCriteria(n, r.chi2, ke, sigmaGiven));
     r.rank = criterion === 'aicc' ? r.aicc : criterion === 'bic' ? r.bic : (penalize ? r.redChi2Eff : r.redChi2);
     // A model with fewer than 3 effective degrees of freedom left cannot be
     // judged against this data at all — it is fitted and shown, but never wins.
@@ -2939,6 +2952,24 @@ async function runFits(data, options) {
     if (penalize) {
       const exc = unresolvedExcursion(r.evaluate, x, y);
       if (exc > 0.12) { r.unresolved = exc; r.rank = Infinity; }
+    }
+  }
+  // The guard above is there for a spike that swallows one stray point. A fast
+  // oscillation or a steep curve trips it too, while being right about nearly
+  // every point. A spike can rescue only the few points it lands on, so the
+  // guard is lifted when the best model left standing misses MANY points by
+  // more than four times the typical miss of the one ruled out.
+  if (penalize) {
+    let ref = null;
+    for (const r of out) if (Number.isFinite(r.rank) && (!ref || r.rank < ref.rank)) ref = r;
+    for (const r of out) {
+      if (!r.unresolved || r.underdetermined || !ref || n < 3 * r.k) continue;
+      const lim = 4 * Math.sqrt(r.chi2 / n);
+      let many = 0;
+      for (let i = 0; i < n; i++) if (Math.abs(y[i] - ref.evaluate(x[i])) * Math.sqrt(w[i]) > lim) many++;
+      if (many < Math.max(5, 0.1 * n, r.k + 1)) continue;
+      r.rank = criterion === 'aicc' ? r.aicc : criterion === 'bic' ? r.bic : r.redChi2Eff;
+      delete r.unresolved;
     }
   }
   out.sort((a, b) => (a.rank - b.rank) || (a.k - b.k));
@@ -3600,11 +3631,22 @@ function adaptiveResult(best, x, y, w, sigmaGiven) {
    no eval and no new Function, so nothing here can be blocked or injected.
    ========================================================================== */
 
-function erf(z) {
-  const s = z < 0 ? -1 : 1, a = Math.abs(z);
-  const t = 1 / (1 + 0.3275911 * a);
-  return s * (1 - (((((1.061405429 * t - 1.453152027) * t) + 1.421413741) * t - 0.284496736) * t + 0.254829592) * t * Math.exp(-a * a));
+/* Full double precision: a Taylor series near zero, a continued fraction in the
+   tail. erfc keeps its own tail, where 1 - erf would be nothing but rounding. */
+function erfcTail(a) {
+  let f = 0;
+  for (let k = 60; k >= 1; k--) f = (k / 2) / (a + f);
+  return Math.exp(-a * a) / ((a + f) * 1.7724538509055160273);
 }
+function erf(z) {
+  const a = Math.abs(z);
+  if (!(a < 2.5)) return a !== a ? NaN : (z < 0 ? -1 : 1) * (a > 6 ? 1 : 1 - erfcTail(a));
+  const q = z * z;
+  let s = z, u = z;
+  for (let n = 1; n < 80; n++) { u *= 2 * q / (2 * n + 1); s += u; if (Math.abs(u) <= 1e-17 * Math.abs(s)) break; }
+  return 1.1283791670955125739 * s * Math.exp(-q);
+}
+function erfc(z) { return z > 2.5 ? erfcTail(z) : 1 - erf(z); }
 function lgamma(z) {
   const G = [0.99999999999980993, 676.5203681218851, -1259.1392167224028,
     771.32342877765313, -176.61502916214059, 12.507343278686905,
@@ -3625,7 +3667,7 @@ const FUNCS = {
   log10: [1, Math.log10], log2: [1, Math.log2],
   sqrt: [1, Math.sqrt], cbrt: [1, Math.cbrt], abs: [1, Math.abs],
   sign: [1, Math.sign], floor: [1, Math.floor], ceil: [1, Math.ceil],
-  round: [1, Math.round], erf: [1, erf], erfc: [1, z => 1 - erf(z)],
+  round: [1, Math.round], erf: [1, erf], erfc: [1, erfc],
   lgamma: [1, lgamma], gamma: [1, z => Math.exp(lgamma(z))],
   step: [1, z => (z < 0 ? 0 : 1)], heaviside: [1, z => (z < 0 ? 0 : z === 0 ? 0.5 : 1)],
   coth: [1, z => 1 / Math.tanh(z)], sech: [1, z => 1 / Math.cosh(z)],
@@ -4526,6 +4568,13 @@ async function fitEquation(line, x, y, w, sigmaGiven, fopts) {
   [0, 1, -1, 0.1, -0.1, 10, -10, ymax, -ymax, ybar, -ybar, R, -R, R / 4, R / 10,
     1 / R, -1 / R, 4 / R, xmin, xmax, x[iMaxY], x[iMinY], (xmin + xmax) / 2]
     .forEach(v => { if (Number.isFinite(v) && candSet.indexOf(v) < 0) candSet.push(v); });
+  let bands = [];
+  if (!fopts.fast && !fopts.refine && n >= 12) {
+    try { bands = detectPeaks(x, y, { maxPeaks: 5, dips: true }); } catch (e) { bands = []; }
+    for (const b of bands) for (const v of [b.x, b.fwhm / 2]) if (Number.isFinite(v) && candSet.indexOf(v) < 0) candSet.push(v);
+  }
+  const bandVals = [];
+  for (const b of bands) if (Number.isFinite(b.x) && b.fwhm > 0) bandVals.push(b.x, b.x, b.fwhm / 2, b.fwhm / 2.35);
   // Screening only, so it runs on the thinned copy: a candidate value that is
   // worth trying is obvious from 250 well-spread points, and on a 1200-point
   // spectrum with forty parameters the full-data version is three million model
@@ -4579,6 +4628,8 @@ async function fitEquation(line, x, y, w, sigmaGiven, fopts) {
       if (fullyHinted) {
         // stay near what was asked for — just enough to escape a shallow dip
         q[j] = p0[j] !== 0 ? p0[j] * Math.pow(2, rnd() * 2 - 1) : (rnd() * 2 - 1);
+      } else if (bandVals.length && s % 2 === 0 && rnd() < 0.8) {
+        q[j] = bandVals[Math.floor(rnd() * bandVals.length)];
       } else if (rnd() < 0.6) {
         // data-derived values: a peak centre only converges if some start puts
         // it near the peak, and the data knows where that is
@@ -4609,11 +4660,40 @@ async function fitEquation(line, x, y, w, sigmaGiven, fopts) {
   let exploreSeen = 0;
   const exploreOps = Math.max(1, sx.length * (nf + 1) * Math.max(4, nf) * exploreIters);
   const exploreEvery = Math.max(1, Math.round(LM_OP_BUDGET / exploreOps));
+  // Restarts stop early once the answer is settled: the best curve already lies
+  // within the scatter of the data and several independent starts agree on it.
+  // Otherwise all of them run.
+  const unitW = w.every(v => v === w[0]);
+  const scatter = unitW && !sigmaGiven ? estimateNoise(x, y) : 0;
+  const target = sigmaGiven ? 1.5 * Math.max(sx.length - nf, 1) : 1.7 * scatter * scatter * w[0] * Math.max(sx.length - nf, 1);
+  let bestC = Infinity, agree = 0;
+  // Heights and backgrounds that follow linearly from the rest are solved for at
+  // every start instead of being guessed, so a start only has to get the
+  // positions and widths roughly right.
+  let pj = null;
+  if (starts.length > 2 && nf <= 9) { try { pj = projector(sx, sy, sw, fn, starts[1] || p0) || projector(sx, sy, sw, fn, p0); } catch (e) { pj = null; } }
+  // Most promising first, so the early stop above comes early.
+  if (starts.length > 8) {
+    const ranked = [];
+    for (const st of starts) {
+      let q = st;
+      if (pj) { const z = pj.full(st); if (z && (!bounded || inBox(z)) && Number.isFinite(chi2At(z))) q = z; }
+      ranked.push({ q: q, c: chi2At(q) });
+      if (ranked.length % 40 === 0) await breathe();
+    }
+    ranked.sort((a, b) => (a.c === b.c ? 0 : a.c < b.c ? -1 : 1));
+    ranked.forEach((z, i) => { starts[i] = z.q; });
+  }
   for (const st of starts) {
+    if (agree >= 4 && exploreSeen >= 8 && bestC <= target) break;
     if ((exploreSeen++ % exploreEvery) === 0 && exploreSeen > 1) await breathe();
     let r = null;
     try { r = await lmFitSliced(sx, sy, sw, fn, st, exploreIters); } catch (e) { rethrowIfSuperseded(e); r = null; }
-    if (r && Number.isFinite(r.chi2)) scored.push(r);
+    if (r && Number.isFinite(r.chi2)) {
+      scored.push(r);
+      if (r.chi2 < bestC * (1 - 1e-3)) { bestC = r.chi2; agree = 1; }
+      else if (r.chi2 <= bestC * (1 + 1e-3)) agree++;
+    }
   }
   if (!scored.length) return { error: 'no parameter values make this expression finite over your data' };
 
@@ -4648,11 +4728,23 @@ async function fitEquation(line, x, y, w, sigmaGiven, fopts) {
   }
   if (!polished.length) return { error: 'the fit did not converge — try giving starting values, e.g.  ; A=100, tau=5' };
   polished.sort((a, b) => a.chi2 - b.chi2);
+  // Second opinion for small models: solve for the linear parameters exactly and
+  // search only the rest. Kept only if it finds a lower chi-square.
+  if (!fopts.fast && !fopts.refine && nf >= 2 && nf <= 9 && n <= 2000) {
+    for (const st of [polished[0].p, p0]) {
+      try {
+        const sp = await separableFit(px, py, pw, fn, st);
+        const full = sp && await lmFitSliced(x, y, w, fn, sp, 200);
+        if (full && Number.isFinite(full.chi2) && full.chi2 < polished[0].chi2 * (1 - 1e-10)) polished.unshift(full);
+      } catch (e) { rethrowIfSuperseded(e); }
+    }
+  }
   const floor = polished[0].chi2;
-  const tied = polished.filter(r => r.chi2 <= floor * 1.005 + 1e-300);
+  const tied = polished.filter(r => r.chi2 <= floor * (1 + 1e-7) + 1e-300);
   tied.sort((a, b) => magOf(a) - magOf(b));
   const best = tied[0];
 
+  best.p = positiveForm(fn, sx, best.p);
   for (let j = 0; j < nf; j++) scratch[freeIdx[j]] = best.p[j];
   const frozen = scratch.slice();
   const nu = Math.max(n - nf, 1);
@@ -8872,6 +8964,552 @@ const SAMPLES = [
 ];
 
 /* ==========================================================================
+   STATISTICS AND ERROR ANALYSIS (version 1.2)
+   Goodness-of-fit probability, information criteria that respect the weights,
+   covariance and correlation of any fitted model, 95% confidence bands,
+   profile-likelihood errors, and errors on x by the effective-variance method.
+   ========================================================================== */
+const APP_VERSION = '1.2';
+
+/* Regularised incomplete gamma functions: the series below a+1, the continued
+   fraction above it. Q(nu/2, chi2/2) is the probability that a correct model
+   gives a chi-square at least this large. */
+function gammaQ(a, x) {
+  if (!(a > 0) || !(x >= 0)) return NaN;
+  if (x === 0) return 1;
+  if (!Number.isFinite(x)) return 0;
+  const pre = Math.exp(a * Math.log(x) - x - lgamma(a));
+  if (x < a + 1) {
+    let s = 1 / a, t = s;
+    for (let n = 1; n < 100000; n++) { t *= x / (a + n); s += t; if (t < s * 1e-16) break; }
+    return Math.max(0, 1 - s * pre);
+  }
+  let b = x + 1 - a, c = 1e300, d = 1 / b, h = d;
+  for (let i = 1; i < 100000; i++) {
+    const an = -i * (i - a);
+    b += 2;
+    d = an * d + b; if (Math.abs(d) < 1e-300) d = 1e-300;
+    c = b + an / c; if (Math.abs(c) < 1e-300) c = 1e-300;
+    d = 1 / d;
+    const q = d * c;
+    h *= q;
+    if (Math.abs(q - 1) < 1e-15) break;
+  }
+  return Math.min(1, pre * h);
+}
+function pChi2(chi2, nu) { return nu > 0 ? gammaQ(nu / 2, chi2 / 2) : NaN; }
+
+/* Regularised incomplete beta, for Student's t. */
+function betaI(a, b, x) {
+  if (x <= 0) return 0;
+  if (x >= 1) return 1;
+  if (x > (a + 1) / (a + b + 2)) return 1 - betaI(b, a, 1 - x);
+  const pre = Math.exp(lgamma(a + b) - lgamma(a) - lgamma(b) + a * Math.log(x) + b * Math.log(1 - x));
+  let c = 1, d = 1 - (a + b) * x / (a + 1);
+  if (Math.abs(d) < 1e-300) d = 1e-300;
+  d = 1 / d;
+  let h = d;
+  for (let m = 1; m < 10000; m++) {
+    let q = m * (b - m) * x / ((a + 2 * m - 1) * (a + 2 * m));
+    d = 1 + q * d; if (Math.abs(d) < 1e-300) d = 1e-300;
+    c = 1 + q / c; if (Math.abs(c) < 1e-300) c = 1e-300;
+    d = 1 / d; h *= d * c;
+    q = -(a + m) * (a + b + m) * x / ((a + 2 * m) * (a + 2 * m + 1));
+    d = 1 + q * d; if (Math.abs(d) < 1e-300) d = 1e-300;
+    c = 1 + q / c; if (Math.abs(c) < 1e-300) c = 1e-300;
+    d = 1 / d;
+    const e = d * c;
+    h *= e;
+    if (Math.abs(e - 1) < 1e-15) break;
+  }
+  return pre * h / a;
+}
+/* Two-sided Student t quantile: P(|t| < q) = p. */
+function tQuantile(p, nu) {
+  if (!(nu > 0)) return NaN;
+  const tail = t => betaI(nu / 2, 0.5, nu / (nu + t * t));
+  let lo = 0, hi = 2;
+  while (tail(hi) > 1 - p && hi < 1e6) hi *= 2;
+  for (let i = 0; i < 80; i++) { const m = (lo + hi) / 2; if (tail(m) > 1 - p) lo = m; else hi = m; }
+  return (lo + hi) / 2;
+}
+
+/* AICc and BIC from the weighted chi-square. With known errors the likelihood
+   is exp(-chi2/2) and its constant drops out; without them the scatter is one
+   more unknown and is profiled out, which gives n ln(chi2/n). */
+function scoreCriteria(n, chi2, k, sigmaGiven) {
+  const m2 = sigmaGiven ? chi2 : n * Math.log(Math.max(chi2 / n, 1e-300));
+  return {
+    aicc: m2 + 2 * k + (2 * k * (k + 1)) / Math.max(n - k - 1, 1),
+    bic: m2 + k * Math.log(n)
+  };
+}
+
+/* The error on y once the error on x has been carried through the slope of the
+   model: s^2 = sy^2 + (f'(x) sx)^2. */
+function effSigma(d, evaluate) {
+  const n = d.x.length, sy = d.sigmaY || null, sx = d.sigmaX;
+  const out = new Array(n);
+  let top = 0;
+  for (let i = 0; i < n; i++) {
+    const xv = d.x[i], h = Math.max(Math.abs(sx[i]) * 0.05, Math.abs(xv) * 1e-7, 1e-300);
+    const a = evaluate(xv + h), b = evaluate(xv - h);
+    let g;
+    if (Number.isFinite(a) && Number.isFinite(b)) g = (a - b) / (2 * h);
+    else {
+      const c = evaluate(xv);
+      g = Number.isFinite(a) ? (a - c) / h : Number.isFinite(b) ? (c - b) / h : 0;
+      if (!Number.isFinite(g)) g = 0;
+    }
+    const s0 = sy ? sy[i] : 0;
+    out[i] = Math.sqrt(s0 * s0 + g * g * sx[i] * sx[i]);
+    if (out[i] > top) top = out[i];
+  }
+  // With no error on y, a point where the curve is flat would weigh infinitely.
+  const floor = top > 0 ? top * 1e-3 : 1;
+  for (let i = 0; i < n; i++) if (!(out[i] > floor)) out[i] = floor;
+  return out;
+}
+
+/* Minimise the effective-variance chi-square exactly: the weights move with the
+   parameters inside the fit, so for a straight line this is York's solution and
+   not an approximation to it. */
+async function fitEffVar(f, d) {
+  const n = d.x.length;
+  if (!f.p.length || !f.withParams) return null;
+  const idx = d.x.map((_, i) => i), zero = idx.map(() => 0), one = idx.map(() => 1);
+  const names = f.names, lo = f.eq.lo, hi = f.eq.hi;
+  const store = new Map();
+  const resid = (i, p) => {
+    const key = p.join(',');
+    let r = store.get(key);
+    if (!r) {
+      for (let j = 0; j < p.length; j++) if ((names[j] in lo && p[j] < lo[names[j]]) || (names[j] in hi && p[j] > hi[names[j]])) return NaN;
+      const ev = f.withParams(p), s = effSigma(d, ev);
+      r = d.x.map((xv, q) => (d.y[q] - ev(xv)) / s[q]);
+      if (store.size > 6) store.delete(store.keys().next().value);
+      store.set(key, r);
+    }
+    return r[i];
+  };
+  const r = await lmFitSliced(idx, zero, one, resid, f.p, 200);
+  if (!r || !Number.isFinite(r.chi2)) return null;
+  const ev = f.withParams(r.p);
+  const map = Object.create(null);
+  names.forEach((nm, j) => { map[nm] = r.p[j]; });
+  const vals = f.allNames.map((nm, j) => (nm in map ? map[nm] : f.allValues[j]));
+  return Object.assign({}, f, {
+    p: r.p, chi2: r.chi2, evaluate: ev, allValues: vals,
+    errs: r.cov ? r.p.map((_, j) => (r.cov[j][j] > 0 ? Math.sqrt(r.cov[j][j]) : NaN)) : [],
+    components: f.eq.terms ? f.eq.terms.map(q => ({ label: q.label, evaluate: t => q.sign * q.fn(t, vals) })) : null
+  });
+}
+
+/* The weights the chosen result was actually fitted with. */
+function weightsOf(r, d) {
+  if (r.sigEff) return r.sigEff.map(s => 1 / (s * s));
+  const w = weightsFor(d);
+  return r.keptMask ? w.map((v, i) => (r.keptMask[i] ? v : 0)) : w;
+}
+
+/* Covariance of any result that can be re-evaluated with new parameters. */
+function covOf(r, d) {
+  if (r.__cov !== undefined && r.__covd === d) return r.__cov;
+  r.__cov = null; r.__covd = d;
+  const k = r.p.length, n = d.x.length;
+  if (!k || typeof r.withParams !== 'function' || k > 60) return null;
+  const xe = !!r.sigEff, w = xe ? r.sigEff.map(() => 1) : weightsOf(r, d), sig = xe || weightsAreSigma(d);
+  // with errors on x the weights move too, so it is the scaled residual that is differentiated
+  const pull = p => { const f = r.withParams(p), s = effSigma(d, f); return d.x.map((xv, i) => (f(xv) - d.y[i]) / s[i]); };
+  const J = [];
+  for (let j = 0; j < k; j++) {
+    const e = r.errs && Number.isFinite(r.errs[j]) ? r.errs[j] : 0;
+    const h = e > 0 ? Math.min(e * 0.01, Math.abs(r.p[j]) * 1e-4 || Infinity) : (Math.abs(r.p[j]) || 1) * 1e-6;
+    const a = r.p.slice(), b = r.p.slice();
+    a[j] += h; b[j] -= h;
+    const fa = xe ? pull(a) : d.x.map(r.withParams(a)), fb = xe ? pull(b) : d.x.map(r.withParams(b)), col = new Array(n);
+    for (let i = 0; i < n; i++) { const v = (fa[i] - fb[i]) / (2 * h); col[i] = Number.isFinite(v) ? v : 0; }
+    J.push(col);
+  }
+  const A = J.map((ci, i) => J.map((cj, j) => { let s = 0; if (j >= i) for (let q = 0; q < n; q++) s += w[q] * ci[q] * cj[q]; return s; }));
+  for (let i = 0; i < k; i++) for (let j = 0; j < i; j++) A[i][j] = A[j][i];
+  const C = invertMatrix(A);
+  if (!C || C.some((row, i) => !(row[i] > 0))) return null;
+  const s2 = sig ? 1 : r.chi2 / r.nu;
+  r.__cov = C.map(row => row.map(v => v * s2));
+  return r.__cov;
+}
+function corrOf(r, d) {
+  const C = covOf(r, d);
+  return C ? C.map((row, i) => row.map((v, j) => v / Math.sqrt(C[i][i] * C[j][j]))) : null;
+}
+
+/* Half-width of the pointwise 95% confidence band of the fitted curve. */
+function curveBand(r, d) {
+  const C = covOf(r, d);
+  if (!C) return null;
+  const k = r.p.length, q = weightsAreSigma(d) ? 1.959963984540054 : tQuantile(0.95, r.nu);
+  const ev = [];
+  for (let j = 0; j < k; j++) {
+    const h = Math.sqrt(C[j][j]) * 0.01;
+    const a = r.p.slice(), b = r.p.slice();
+    a[j] += h; b[j] -= h;
+    ev.push([r.withParams(a), r.withParams(b), 2 * h]);
+  }
+  return xv => {
+    const g = ev.map(e => (e[0](xv) - e[1](xv)) / e[2]);
+    let s = 0;
+    for (let i = 0; i < k; i++) for (let j = 0; j < k; j++) s += g[i] * C[i][j] * g[j];
+    return s >= 0 ? q * Math.sqrt(s) : NaN;
+  };
+}
+
+/* One-sigma errors from the chi-square itself. Each parameter is moved, all the
+   others are refitted, and the error is where chi-square has risen by one (by
+   chi2/nu when the size of the errors is not known). Where the minimum is not a
+   parabola the two sides differ, and the symmetric error is misleading. */
+async function profileErrors(r, d) {
+  const xe = !!r.sigEff, k = r.p.length, n = d.x.length;
+  const x = xe ? d.x.map((_, i) => i) : d.x, y = xe ? x.map(() => 0) : d.y, w = xe ? x.map(() => 1) : weightsOf(r, d);
+  const up = xe || weightsAreSigma(d) ? 1 : r.chi2 / r.nu;
+  // what is compared with y: the curve, or the scaled residual when x has errors
+  const curve = p => {
+    const f = r.withParams(p);
+    if (!xe) return f;
+    const s = effSigma(d, f);
+    return i => (f(d.x[i]) - d.y[i]) / s[i];
+  };
+  const C = covOf(r, d);
+  const lo = (r.bounds && r.bounds.lo) || {}, hi = (r.bounds && r.bounds.hi) || {};
+  const chiAt = p => {
+    const f = curve(p);
+    let s = 0;
+    for (let i = 0; i < n; i++) { if (!w[i]) continue; const v = y[i] - f(x[i]); if (!Number.isFinite(v)) return Infinity; s += w[i] * v * v; }
+    return s;
+  };
+  const c0 = chiAt(r.p);
+  let better = false;
+  const inside = (j, v) => !((r.params[j] in lo && v < lo[r.params[j]]) || (r.params[j] in hi && v > hi[r.params[j]]));
+  const profile = async (j, v, start) => {
+    const free = r.p.map((_, q) => q).filter(q => q !== j);
+    const full = q => { const p = r.p.slice(); free.forEach((id, z) => { p[id] = q[z]; }); p[j] = v; return p; };
+    if (!free.length) return { c: chiAt(full([])), q: [] };
+    let last = null, lastF = null;
+    const fn = (t, q) => {
+      if (q !== last) { last = q; lastF = free.every((id, z) => inside(id, q[z])) ? curve(full(q)) : null; }
+      return lastF ? lastF(t) : NaN;
+    };
+    const f = await lmFitSliced(x, y, w, fn, start, 60);
+    return f ? { c: f.chi2, q: f.p } : { c: Infinity, q: start };
+  };
+  const out = [];
+  for (let j = 0; j < k; j++) {
+    const side = [];
+    for (const sgn of [-1, 1]) {
+      const e0 = C ? Math.sqrt(C[j][j]) : (Math.abs(r.p[j]) || 1) * 0.05;
+      const base = r.p.filter((_, q) => q !== j);
+      // start along the ridge of the error ellipse, which is where the others go
+      const ridge = t => (C ? r.p.map((v, q) => v + sgn * t * C[q][j] / C[j][j]).filter((_, q) => q !== j) : base);
+      let a = 0, b = NaN, t = e0, tries = 0, warm = null, open = false;
+      while (tries++ < 14) {
+        const v = r.p[j] + sgn * t;
+        if (!inside(j, v)) { open = true; break; }
+        await breathe();
+        let g = await profile(j, v, ridge(t));
+        if (warm) { const g2 = await profile(j, v, warm); if (g2.c < g.c) g = g2; }
+        if (g.c < c0 - 0.05 * up) better = true;
+        if (Number.isFinite(g.c)) warm = g.q;
+        if (g.c - c0 >= up) { b = t; break; }
+        a = t; t *= 1.7;
+      }
+      if (!Number.isFinite(b)) { side.push({ open: open ? 'limit' : 'unbounded' }); continue; }
+      for (let it = 0; it < 12 && (b - a) > 2e-3 * b; it++) {
+        const m = (a + b) / 2;
+        const g = await profile(j, r.p[j] + sgn * m, warm);
+        if (Number.isFinite(g.c)) warm = g.q;
+        if (g.c - c0 >= up) b = m; else a = m;
+      }
+      side.push({ e: (a + b) / 2 });
+    }
+    out.push({ minus: side[0], plus: side[1] });
+  }
+  return { rows: out, better: better };
+}
+
+/* Parameters that enter the model linearly do not have to be searched for.
+   For every trial of the others they follow from one linear solve, which turns
+   a long curved valley into a short one. Used as a second opinion after the
+   ordinary search: its answer is kept only when its chi-square is lower. */
+function linearParams(fn, x, p) {
+  const xs = [0.05, 0.3, 0.5, 0.75, 0.95].map(q => x[Math.min(x.length - 1, Math.floor(q * x.length))]);
+  const sets = [p.slice(), p.map((v, j) => v * (1 + 0.013 * (j % 3)) + (v === 0 ? 0.017 : 0))];
+  const affine = S1 => sets.every(q => xs.every(t => {
+    const a = q.slice(), b = q.slice();
+    S1.forEach((j, z) => { const h = (Math.abs(q[j]) || 1) * (0.31 + 0.17 * z); a[j] += h; b[j] -= h; });
+    const f0 = fn(t, q), fa = fn(t, a), fb = fn(t, b);
+    return Number.isFinite(f0) && Number.isFinite(fa) && Number.isFinite(fb) &&
+      Math.abs(fa + fb - 2 * f0) <= 1e-9 * (Math.abs(fa) + Math.abs(fb) + Math.abs(f0) + 1e-300);
+  }));
+  const lin = [];
+  for (let j = 0; j < p.length; j++) if (affine(lin.concat([j]))) lin.push(j);
+  return lin;
+}
+function projector(x, y, w, fn, p0) {
+  const k = p0.length, n = x.length, lin = linearParams(fn, x, p0);
+  const nl = p0.map((_, j) => j).filter(j => lin.indexOf(j) < 0);
+  if (!lin.length || !nl.length) return null;
+  const store = new Map();
+  const solve = q => {
+    const key = q.join(',');
+    let hit = store.get(key);
+    if (hit !== undefined) return hit;
+    hit = null;
+    const base = new Array(k).fill(0);
+    nl.forEach((j, z) => { base[j] = q[z]; });
+    const f0 = x.map(t => fn(t, base));
+    const phi = lin.map(j => { const b = base.slice(); b[j] = 1; return x.map((t, i) => fn(t, b) - f0[i]); });
+    const A = phi.map(a => phi.map(b => { let s = 0; for (let i = 0; i < n; i++) s += w[i] * a[i] * b[i]; return s; }));
+    const g = phi.map(a => { let s = 0; for (let i = 0; i < n; i++) s += w[i] * a[i] * (y[i] - f0[i]); return s; });
+    if (A.every(r => r.every(Number.isFinite)) && g.every(Number.isFinite)) {
+      const c = solveLinear(A, g);
+      if (c && c.every(Number.isFinite)) {
+        const p = base.slice();
+        lin.forEach((j, z) => { p[j] = c[z]; });
+        hit = { p: p, r: x.map((t, i) => Math.sqrt(w[i]) * (y[i] - fn(t, p))) };
+      }
+    }
+    if (store.size > 6) store.delete(store.keys().next().value);
+    store.set(key, hit);
+    return hit;
+  };
+  return { lin: lin, nl: nl, solve: solve, full: p => { const h = solve(nl.map(j => p[j])); return h ? h.p : null; } };
+}
+async function separableFit(x, y, w, fn, p0) {
+  const pj = projector(x, y, w, fn, p0);
+  if (!pj) return null;
+  const nl = pj.nl, solve = pj.solve;
+  const idx = x.map((_, i) => i), zero = idx.map(() => 0), one = idx.map(() => 1);
+  let cur = nl.map(j => p0[j]), lam = 0, out = null;
+  for (let c = 0; c < 20; c++) {
+    let s = null;
+    try { s = lmFit(idx, zero, one, (i, q) => { const h = solve(q); return h ? h.r[i] : NaN; }, cur, { maxIter: 30, lambda0: lam || undefined }); } catch (e) { s = null; }
+    if (!s) break;
+    out = s; cur = s.p; lam = s.lambda;
+    if (s.done) break;
+    await breathe();
+  }
+  const h = out ? solve(out.p) : null;
+  return h ? h.p : null;
+}
+
+/* A width that enters squared fits equally well as -0.8 and as 0.8. When turning
+   the sign of one, two or three parameters leaves the curve exactly as it was,
+   report the version with the fewest negative numbers. */
+function positiveForm(fn, xs, p) {
+  const neg = p.filter(v => v < 0).length;
+  if (!neg || p.length > 12) return p;
+  const step = Math.max(1, Math.floor(xs.length / 40));
+  const probe = xs.filter((_, i) => i % step === 0);
+  const f0 = probe.map(t => fn(t, p));
+  let top = 0;
+  for (const v of f0) if (Math.abs(v) > top) top = Math.abs(v);
+  const same = q => probe.every((t, i) => Math.abs(fn(t, q) - f0[i]) <= 1e-9 * top);
+  let best = p, bestNeg = neg;
+  const visit = (from, left, q) => {
+    for (let j = from; j < p.length; j++) {
+      const c = q.slice(); c[j] = -c[j];
+      const m = c.filter(v => v < 0).length;
+      if (m < bestNeg && same(c)) { best = c; bestNeg = m; }
+      if (left > 1) visit(j + 1, left - 1, c);
+    }
+  };
+  visit(0, 3, p);
+  return best;
+}
+
+/* ---------- writing a result down ---------- */
+/* value and error rounded together: two figures on the error */
+function roundPair(v, e) {
+  if (!Number.isFinite(v)) return { v: 'NaN', e: '', x: 0 };
+  const big = Math.max(Math.abs(v), Number.isFinite(e) ? Math.abs(e) : 0);
+  let x = big > 0 ? Math.floor(Math.log10(big)) : 0;
+  if (x > -4 && x < 5) x = 0;
+  const s = Math.pow(10, x);
+  if (!(e > 0)) return { v: trimZeros((v / s).toPrecision(6)), e: '', x: x };
+  const dec = Math.min(20, Math.max(0, 1 - Math.floor(Math.log10(e / s))));
+  return { v: (v / s).toFixed(dec), e: (e / s).toFixed(dec), x: x };
+}
+const GREEK = { 'α': 'alpha', 'β': 'beta', 'γ': 'gamma', 'Γ': 'Gamma', 'δ': 'delta', 'Δ': 'Delta', 'ε': 'epsilon', 'η': 'eta',
+  'θ': 'theta', 'λ': 'lambda', 'μ': 'mu', 'ν': 'nu', 'π': 'pi', 'ρ': 'rho', 'σ': 'sigma', 'τ': 'tau', 'φ': 'phi', 'χ': 'chi', 'ω': 'omega' };
+function latexName(html) {
+  let s = String(html).replace(/<sub>(.*?)<\/sub>/g, '_$1');
+  s = stripTags(s).replace(/₀/g, '_0').replace(/₁/g, '_1').replace(/₂/g, '_2').replace(/\s+/g, '');
+  const m = s.match(/^(.+?)_?(\d*)$/);
+  let a = m ? m[1] : s, b = m ? m[2] : '';
+  const cut = a.indexOf('_');
+  if (cut > 0) { b = a.slice(cut + 1).replace(/_/g, '') + b; a = a.slice(0, cut); }
+  a = a.replace(/[^\x00-\x7f]/g, c => (GREEK[c] ? '\\' + GREEK[c] + ' ' : c)).trim();
+  const word = Object.keys(GREEK).some(g => GREEK[g] === a);
+  if (word) a = '\\' + a;
+  else if (/^[A-Za-z]{2,}$/.test(a)) a = '\\mathrm{' + a + '}';
+  return b ? a + '_{' + b + '}' : a;
+}
+
+/* A script that repeats the fit with SciPy. Only for equations made of
+   functions NumPy or SciPy also have; anything else returns null. */
+const PY_FUNCS = { sin: 'np.sin', cos: 'np.cos', tan: 'np.tan', asin: 'np.arcsin', acos: 'np.arccos', atan: 'np.arctan',
+  sinh: 'np.sinh', cosh: 'np.cosh', tanh: 'np.tanh', exp: 'np.exp', ln: 'np.log', log: 'np.log', log10: 'np.log10', log2: 'np.log2',
+  sqrt: 'np.sqrt', cbrt: 'np.cbrt', abs: 'np.abs', sign: 'np.sign', floor: 'np.floor', ceil: 'np.ceil', atan2: 'np.arctan2',
+  pow: 'np.power', min: 'np.minimum', max: 'np.maximum', mod: 'np.mod', where: 'np.where', if: 'np.where',
+  erf: 'special.erf', erfc: 'special.erfc', gamma: 'special.gamma', lgamma: 'special.gammaln', digamma: 'special.digamma', voigt: 'special.voigt_profile',
+  besselj0: 'special.j0', besselj1: 'special.j1', besseli0: 'special.i0', besseli1: 'special.i1', besselk0: 'special.k0', besselk1: 'special.k1',
+  ellipk: 'special.ellipk', ellipe: 'special.ellipe', expint1: 'special.exp1', dawson: 'special.dawsn', sinc: 'special.spherical_jn', gammap: 'special.gammainc', gammaq: 'special.gammaincc' };
+const PY_TAKEN = ('False None True and as assert async await break class continue def del elif else except finally for from global if import in is ' +
+  'lambda nonlocal not or pass raise return try while with yield np special curve_fit model x y s data names p0 popt pcov').split(' ');
+const pyName = nm => (PY_TAKEN.indexOf(nm) >= 0 ? nm + '_' : nm);
+function pythonExpr(src) {
+  let toks;
+  try { toks = tokenize(src.replace(/\*\*/g, '^')); } catch (e) { return null; }
+  let out = '', prevEnds = false;
+  for (let i = 0; i < toks.length; i++) {
+    const tk = toks[i];
+    const starts = tk.t === 'num' || tk.t === 'id' || tk.t === '(';
+    if (prevEnds && starts) out += '*';
+    prevEnds = false;
+    if (tk.t === 'num') { out += tk.s; prevEnds = true; }
+    else if (tk.t === 'id') {
+      const call = toks[i + 1] && toks[i + 1].t === '(' && (FUNCS[tk.v] || tk.v === 'where' || tk.v === 'if');
+      if (call) { if (!PY_FUNCS[tk.v]) return null; out += PY_FUNCS[tk.v] + (tk.v === 'sinc' ? '(0, ' : '('); i++; }
+      else {
+        out += tk.v === 'X' ? 'x' : tk.v === 'x' ? 'x' : (tk.v === 'pi' || tk.v === 'PI') ? 'np.pi' : tk.v === 'e' ? 'np.e' : pyName(tk.v);
+        prevEnds = true;
+      }
+    } else if (tk.t === '^') out += '**';
+    else if (tk.t === ')') { out += ')'; prevEnds = true; }
+    else out += (tk.t === '+' || tk.t === '-') ? ' ' + tk.t + ' ' : tk.t === ',' ? ', ' : tk.t;
+  }
+  return out.replace(/\s+/g, ' ').trim();
+}
+function pythonScript(r, d) {
+  if (!r.expr) return null;
+  const ex = pythonExpr(r.expr);
+  if (!ex) return null;
+  const w = weightsOf(r, d), abs = weightsAreSigma(d);
+  const held = r.held || {};
+  const rows = [];
+  for (let i = 0; i < d.x.length; i++) if (w[i] > 0) rows.push('    (' + d.x[i] + ', ' + d.y[i] + ', ' + 1 / Math.sqrt(w[i]) + '),');
+  const lo = (r.bounds && r.bounds.lo) || {}, hi = (r.bounds && r.bounds.hi) || {};
+  const bnd = r.params.some(q => q in lo || q in hi);
+  if (r.sigEff && d.sigmaX) {
+    const sx = d.sigmaX, sy = d.sigmaY || null;
+    return [
+      '# Curve Fit Bench ' + APP_VERSION + ' - the same fit with SciPy',
+      '# ' + stripTags(r.name).replace(/[\r\n]+/g, ' '),
+      '# errors on x and y: each point counts with sy^2 + (slope * sx)^2, and the slope follows the fit',
+      'import numpy as np',
+      'from scipy import special',
+      'from scipy.optimize import least_squares',
+      '',
+      '# x, y, error on x, error on y',
+      'data = np.array(['].concat(
+      d.x.map((v, i) => w[i] > 0 ? '    (' + [v, d.y[i], sx[i], sy ? sy[i] : 0].join(', ') + '),' : null).filter(Boolean),
+      ['])',
+      'x, y, sx, sy = data.T',
+      ''],
+      Object.keys(held).map(q => pyName(q) + ' = ' + held[q] + '  # held fixed'),
+      ['',
+      'def model(x, ' + r.params.map(pyName).join(', ') + '):',
+      '    return ' + ex + ' + 0*x',
+      '',
+      '',
+      'def pull(p):',
+      '    h = np.maximum(0.05 * np.abs(sx), 1e-7 * np.abs(x) + 1e-300)',
+      '    slope = (model(x + h, *p) - model(x - h, *p)) / (2 * h)',
+      '    return (y - model(x, *p)) / np.sqrt(sy**2 + (slope * sx)**2)',
+      '',
+      'names = ' + JSON.stringify(r.params),
+      'p0 = [' + r.p.join(', ') + ']',
+      "fit = least_squares(pull, p0, x_scale='jac', xtol=1e-12, ftol=1e-12, gtol=1e-12" +
+        (bnd ? ',\n    bounds=([' + r.params.map(q => (q in lo ? lo[q] : '-np.inf')).join(', ') + '], [' + r.params.map(q => (q in hi ? hi[q] : 'np.inf')).join(', ') + '])' : '') + ')',
+      'err = np.sqrt(np.diag(np.linalg.inv(fit.jac.T @ fit.jac)))',
+      'for n, v, e in zip(names, fit.x, err):',
+      "    print(f'{n} = {v:.8g} +/- {e:.2g}')",
+      "print('chi2 =', np.sum(fit.fun**2))",
+      '']).join('\n');
+  }
+  return [
+    '# Curve Fit Bench ' + APP_VERSION + ' - the same fit with SciPy',
+    '# ' + stripTags(r.name).replace(/[\r\n]+/g, ' '),
+    'import numpy as np',
+    'from scipy import special',
+    'from scipy.optimize import curve_fit',
+    '',
+    '# x, y, error used in the fit' + (abs ? '' : ' (relative size only: no absolute errors were given)'),
+    'data = np.array([',
+  ].concat(rows, [
+    '])',
+    'x, y, s = data.T',
+    ''],
+    Object.keys(held).map(q => pyName(q) + ' = ' + held[q] + '  # held fixed'),
+    ['',
+    'def model(x, ' + r.params.map(pyName).join(', ') + '):',
+    '    return ' + ex + ' + 0*x',
+    '',
+    'names = ' + JSON.stringify(r.params),
+    'p0 = [' + r.p.join(', ') + ']',
+    'popt, pcov = curve_fit(model, x, y, p0=p0, sigma=s, absolute_sigma=' + (abs ? 'True' : 'False') +
+      (bnd ? ',\n    bounds=([' + r.params.map(q => (q in lo ? lo[q] : '-np.inf')).join(', ') + '], [' + r.params.map(q => (q in hi ? hi[q] : 'np.inf')).join(', ') + '])' : '') +
+      ',\n    ' + (bnd ? "x_scale='jac', max_nfev=20000" : 'maxfev=20000') + ')',
+    'for n, v, e in zip(names, popt, np.sqrt(np.diag(pcov))):',
+    "    print(f'{n} = {v:.8g} +/- {e:.2g}')",
+    "print('chi2 =', np.sum(((y - model(x, *popt)) / s)**2))",
+    '']).join('\n');
+}
+
+/* Special functions for the advanced equations. The Bessel functions use the
+   trapezoidal rule on their integral forms, which converges exponentially. */
+function besselJ(n, x) {
+  const N = 16 + 2 * Math.ceil(Math.abs(x) * 0.6 + 12); let s = 0;
+  if (Math.abs(x) > 400) { const c = Math.abs(x) - n * Math.PI / 2 - Math.PI / 4, m = 4 * n * n, a = Math.abs(x); return (n & 1 && x < 0 ? -1 : 1) * Math.sqrt(2 / (Math.PI * a)) * (Math.cos(c) * (1 - (m - 1) * (m - 9) / (128 * a * a)) - Math.sin(c) * (m - 1) / (8 * a)); }
+  for (let k = 0; k < N; k++) { const t = 2 * Math.PI * (k + 0.5) / N; s += Math.cos(n * t - x * Math.sin(t)); }
+  return s / N;
+}
+function besselIe(n, x) { // exp(-|x|) I_n(x)
+  const a = Math.abs(x); if (a > 700) { const m = 4 * n * n; return (n & 1 && x < 0 ? -1 : 1) / Math.sqrt(2 * Math.PI * a) * (1 - (m - 1) / (8 * a) + (m - 1) * (m - 9) / (128 * a * a)); }
+  const N = 24 + 2 * Math.ceil(6 * Math.sqrt(a) + 4); let s = 0;
+  for (let k = 0; k < N; k++) { const t = 2 * Math.PI * k / N; s += Math.exp(a * (Math.cos(t) - 1)) * Math.cos(n * t); }
+  return (n & 1 && x < 0 ? -1 : 1) * s / N;
+}
+function besselK(n, x) {
+  if (!(x > 0)) return x === 0 ? Infinity : NaN;
+  const h = Math.min(0.08, 0.6 / Math.sqrt(x)); let s = 0.5 * Math.exp(-x);
+  for (let k = 1; k < 400; k++) { const c = Math.cosh(k * h), v = Math.exp(-x * c) * (n ? c : 1); s += v; if (v < 1e-18 * s) break; }
+  return h * s;
+}
+function ellipKE(m) { // complete elliptic integrals of the parameter m = k^2
+  if (!(m < 1)) return m === 1 ? [Infinity, 1] : [NaN, NaN];
+  let a = 1, b = Math.sqrt(1 - m), c = m / 2, p = 1, t = 0;
+  for (let i = 0; i < 40; i++) { if (Math.abs(t = (a - b) / 2) < 1e-16 * a) break; const q = (a + b) / 2; b = Math.sqrt(a * b); a = q; c += p * t * t; p *= 2; }
+  const K = Math.PI / (2 * a); return [K, K * (1 - c)];
+}
+function expint1(x) {
+  if (!(x > 0)) return x === 0 ? Infinity : NaN;
+  if (x < 1.5) { let s = -0.57721566490153286 - Math.log(x), t = 1; for (let k = 1; k < 60; k++) { t *= -x / k; s -= t / k; if (Math.abs(t) < 1e-18) break; } return s; }
+  let b = x + 1, c = 1e300, d = 1 / b, h = d; for (let i = 1; i < 300; i++) { const a = -i * i; b += 2; d = 1 / (a * d + b); c = b + a / c; const q = c * d; h *= q; if (Math.abs(q - 1) < 1e-15) break; } return h * Math.exp(-x);
+}
+function dawsonFn(x) { // Rybicki's exponentially accurate sampling formula
+  const a = Math.abs(x); if (a < 0.2) { const q = x * x; return x * (1 - 2 / 3 * q * (1 - 0.4 * q * (1 - 2 / 7 * q * (1 - 2 / 9 * q * (1 - 2 / 11 * q))))); }
+  const H = 0.2, n0 = 2 * Math.round(0.5 * a / H), xp = a - n0 * H; let s = 0;
+  for (let k = -35; k <= 35; k += 2) s += Math.exp(-((xp - k * H) ** 2)) / (n0 + k);
+  return Math.sign(x) * s / Math.sqrt(Math.PI);
+}
+Object.assign(FUNCS, {
+  besselj0: [1, x => besselJ(0, x)], besselj1: [1, x => besselJ(1, x)], besseli0: [1, x => besselIe(0, x) * Math.exp(Math.abs(x))], besseli1: [1, x => besselIe(1, x) * Math.exp(Math.abs(x))],
+  besselk0: [1, x => besselK(0, x)], besselk1: [1, x => besselK(1, x)], ellipk: [1, m => ellipKE(m)[0]], ellipe: [1, m => ellipKE(m)[1]],
+  expint1: [1, expint1], dawson: [1, dawsonFn], gammap: [2, (a, x) => (x <= 0 ? 0 : 1 - gammaQ(a, x))], gammaq: [2, (a, x) => (x <= 0 ? 1 : gammaQ(a, x))]
+});
+
+/* ==========================================================================
    PARSING
    ========================================================================== */
 
@@ -8881,10 +9519,12 @@ function parseTable(text) {
   const str = Object.create(null);
   let textCols = null;
   let header = null;
+  const decComma = usesDecimalComma(lines);
   for (const raw of lines) {
-    const line = raw.trim();
+    let line = raw.trim();
     if (!line) continue;
     if (line[0] === '#' || line[0] === '%' || line.slice(0, 2) === '//') continue;
+    if (decComma) line = line.replace(/(\d),(\d)/g, '$1.$2').replace(/(^|[\s;+-]),(\d)/g, '$10.$2');
     let cells;
     if (line.indexOf('\t') >= 0) cells = line.split('\t');
     else if (line.indexOf(';') >= 0) cells = line.split(';');
@@ -8914,7 +9554,27 @@ function parseTable(text) {
   if (!rows.length) return { rows: [], header: null, ncol: 0, str: {} };
   let ncol = 0;
   for (const r of rows) ncol = Math.max(ncol, r.length);
-  return { rows: rows, header: header, ncol: ncol, str: str };
+  return { rows: rows, header: header, ncol: ncol, str: str, decComma: decComma };
+}
+
+/* Is the comma the decimal point here? Only when commas sit between digits,
+   something else separates the columns, and no number in the file uses a point.
+   One column of "1,234" with no other clue stays undecided and unread. */
+function usesDecimalComma(lines) {
+  let hits = 0, frac = 0;
+  for (const raw of lines) {
+    const s = raw.trim();
+    if (!s || /^(#|%|\/\/)/.test(s) || !/\d/.test(s)) continue;
+    const parts = s.split(/[\t;]|\s+/).map(q => q.trim()).filter(Boolean);
+    const number = parts.filter(q => /^[+-]?\d*([.,]\d*)?([eE][+-]?\d+)?$/.test(q));
+    if (number.length < 2 || number.length < parts.length) { if (hits === 0) continue; return false; }
+    if (parts.some(q => q.indexOf('.') >= 0)) return false;
+    for (const q of parts) {
+      if (/^[+-]?\d*,\d+([eE][+-]?\d+)?$/.test(q)) { hits++; if (!/^[+-]?\d{1,3},\d{3}$/.test(q)) frac++; }
+      else if (q.indexOf(',') >= 0) return false;
+    }
+  }
+  return hits > 0 && frac > 0;
 }
 
 /* Columns that could be naming a dataset rather than measuring one: text, or a
@@ -8957,7 +9617,7 @@ function groupLabelAt(t, j, i) {
 
 const S = {
   table: { rows: [], header: null, ncol: 0 },
-  cols: { x: 0, y: 1, sig: -1, y2: -1, grp: -1 },
+  cols: { x: 0, y: 1, sig: -1, sigx: -1, y2: -1, grp: -1 },
   grpA: '', grpB: '',
   loopSplit: false, loopSeen: false,
   seriesLabel: { a: 'y', b: 'y\u2082' },
@@ -8986,7 +9646,7 @@ const S = {
   askIdx: 2,
   style: {},
   editOpen: false,
-  showErr: true, showRes: true, connect: false, showComponents: false,
+  showErr: true, showRes: true, connect: false, showComponents: false, showBand: false,
   overlays: [],
   showPhysics: false,
   results: [], selected: 0,
@@ -9269,11 +9929,12 @@ function renderMain() {
 
   let resVals = null, rs = null;
   if (S.showRes && best) {
+    const pull = d.sigmaX ? effSigma(d, best.evaluate) : d.sigma;
     resVals = d.x.map((xv, i) => {
       if (keep && !keep[i]) return NaN;
       const m = best.evaluate(xv);
       const r = d.y[i] - m;
-      return d.sigma ? r / d.sigma[i] : r;
+      return pull ? r / pull[i] : r;
     });
     let mx = 0;
     for (const v of resVals) if (Number.isFinite(v) && Math.abs(v) > mx) mx = Math.abs(v);
@@ -9346,6 +10007,21 @@ function renderMain() {
     ctx.stroke(); ctx.globalAlpha = 1;
   }
 
+  if (S.showErr && d.sigmaX) {
+    const cap = st('errCap');
+    ctx.strokeStyle = stRaw('errColor') || C.data; ctx.globalAlpha = .6; ctx.lineWidth = st('errWidth');
+    for (let i = 0; i < d.x.length; i++) {
+      const py = sy(d.y[i]);
+      let x1 = sx(d.x[i] - d.sigmaX[i]);
+      const x2 = sx(d.x[i] + d.sigmaX[i]);
+      if (!Number.isFinite(x1)) x1 = g.l;          // reaches below zero on a log axis
+      if (!Number.isFinite(py) || !Number.isFinite(x2)) continue;
+      ctx.beginPath(); ctx.moveTo(x1, py); ctx.lineTo(x2, py);
+      if (cap > 0) { ctx.moveTo(x1, py - cap); ctx.lineTo(x1, py + cap); ctx.moveTo(x2, py - cap); ctx.lineTo(x2, py + cap); }
+      ctx.stroke();
+    }
+    ctx.globalAlpha = 1;
+  }
   if (S.showErr && d.sigma) {
     const cap = st('errCap');
     ctx.strokeStyle = stRaw('errColor') || C.data; ctx.globalAlpha = .6; ctx.lineWidth = st('errWidth');
@@ -9496,6 +10172,7 @@ function renderMain() {
   if (S.showComponents && best && best.components && best.components.length > 1) {
     for (const comp of best.components) drawCurve(comp, C.comp, Math.max(1.2, st('fitWidth') - 1), null, S.anim);
   }
+  if (S.showBand && best && S.data) drawBand(best, C.fit, spanA, xs, ys, sy, g);
   if (best) drawCurve(best, C.fit, st('fitWidth'), dashFor(st('fitDash')), S.anim);
   if (best2) drawCurve(best2, cssVar('--fitb'), st('fitWidth'), dashFor(st('fitDash')), S.anim, spanOf(S.data2.x));
 
@@ -10085,7 +10762,7 @@ function segmentStrip(r, d) {
   if (M < 3) return '';
   const ord = d.x.map((_, i) => i).sort((a, b) => d.x[a] - d.x[b]);
   const sigmaGiven = weightsAreSigma(d);
-  const w = weightsFor(d);
+  const w = weightsOf(r, d);
   const noise = sigmaGiven ? 0 : estimateNoise(d.x, d.y);
   if (!sigmaGiven && !(noise > 0)) return '';
   const cells = [];
@@ -10175,7 +10852,7 @@ function renderResult() {
       '<div class="hero">' +
         '<div class="v">' + num(r.redChi2, 4) + '</div>' +
         '<div class="l">reduced &chi;&sup2;</div>' +
-        '<div class="sub">&nu; = ' + d.x.length + ' &minus; ' + r.k + ' = ' + r.nu + '</div>' +
+        '<div class="sub">&nu; = ' + (d.x.length - (r.rejected || 0)) + ' &minus; ' + r.k + ' = ' + r.nu + '</div>' +
       '</div>' +
     '</div>' +
     '<div class="paramgrid">' + params + '</div>' +
@@ -10185,6 +10862,7 @@ function renderResult() {
       '<span>R&sup2; <b>' + (Number.isFinite(r.r2) ? r.r2.toFixed(6) : '—') + '</b></span>' +
       '<span>RMSE <b>' + num(r.rmse, 4) + '</b></span>' +
       '<span>AICc <b>' + num(r.aicc, 5) + '</b></span>' +
+      (sigmaGiven ? '<span title="how often a correct model would give a &chi;&sup2; at least this large by chance">p <b>' + pText(pChi2(r.chi2, r.nu)) + '</b></span>' : '') +
       '<span>' + quality + '</span>' +
       (r.rejected ? '<span class="flag">' + r.rejected + ' outlier' + (r.rejected === 1 ? '' : 's') + ' rejected</span>' : '') +
       (r.railed ? '<span class="flag">at a physical limit: ' + escapeHtml(r.railed.join(', ')) + '</span>' : '') +
@@ -10203,6 +10881,13 @@ function renderResult() {
         '<button class="btn" id="copycsv">copy fitted y</button>' +
       '</span>' +
     '</div>' +
+    '<div class="statsbar v12bar"><span class="physbar-l">more</span>' +
+      '<button class="btn" id="diag-btn">errors in detail</button>' +
+      '<button class="btn" id="copytex">copy LaTeX table</button>' +
+      '<button class="btn" id="savecsv">save CSV</button>' +
+      (pythonExpr(r.expr || '') ? '<button class="btn" id="savepy">save Python script</button>' : '') +
+    '</div>' +
+    '<div id="diagbox" hidden></div>' +
     segmentStrip(r, d) +
     structuralNote(r, isBest) +
     (isBest && Number.isFinite(r.misfit) && r.misfit > 3
@@ -10218,6 +10903,7 @@ function renderResult() {
   $('copyfit').onclick = copyResult;
   if (document.getElementById('onlysel')) $('onlysel').onclick = () => setOnlySelected(!S.onlySelected);
   $('copycsv').onclick = copyFittedCsv;
+  wireResultTools(r, d);
 
   renderSecondCard();
   renderPhysicsCard();
@@ -10229,6 +10915,104 @@ function renderResult() {
 /* The second dataset, when the y2 column is set. It gets the same treatment as
    the first — every model tried, ranked the same way — but its own card, so the
    two answers can be read side by side instead of one hiding the other. */
+function pText(p) { return !Number.isFinite(p) ? '—' : p < 1e-4 ? '&lt; 0.0001' : p > 0.9999 ? '&gt; 0.9999' : p.toPrecision(3); }
+
+/* 95% confidence band, shaded behind the fitted curve. */
+function drawBand(r, color, span, xs, ys, sy, g) {
+  const half = curveBand(r, S.data);
+  if (!half) return;
+  const N = 200, up = [], dn = [];
+  for (let i = 0; i <= N; i++) {
+    const tv = span[0] + (span[1] - span[0]) * i / N, xv = xs.log ? Math.pow(10, tv) : tv;
+    const m = r.evaluate(xv), h = half(xv);
+    if (!Number.isFinite(m) || !Number.isFinite(h)) continue;
+    const px = g.l + (tv - xs.lo) / (xs.hi - xs.lo) * g.w;
+    const lift = v => (ys.log && !(v > 0) ? g.mainB + 10 : Math.max(g.t - 2000, Math.min(g.mainB + 2000, sy(v))));
+    up.push([px, lift(m + h)]); dn.push([px, lift(m - h)]);
+  }
+  if (up.length < 2) return;
+  ctx.save();
+  ctx.beginPath(); ctx.rect(g.l, g.t, g.w, g.mainH); ctx.clip();
+  ctx.fillStyle = color; ctx.globalAlpha = 0.22;
+  ctx.beginPath();
+  up.concat(dn.reverse()).forEach((q, i) => { if (i) ctx.lineTo(q[0], q[1]); else ctx.moveTo(q[0], q[1]); });
+  ctx.closePath(); ctx.fill();
+  ctx.restore();
+}
+
+function latexTable(r, d) {
+  const cell = (v, e) => {
+    const q = roundPair(v, e);
+    const body = q.e ? q.v + ' \\pm ' + q.e : q.v;
+    return '$' + (q.x ? (q.e ? '(' + body + ')' : body) + ' \\times 10^{' + q.x + '}' : body) + '$';
+  };
+  const rows = r.params.map((nm, j) => '$' + latexName(nm) + '$ & ' + cell(r.p[j], r.errs ? r.errs[j] : NaN) + ' \\\\');
+  const sig = weightsAreSigma(d);
+  return ['\\begin{tabular}{lc}', '\\hline', 'Parameter & Value \\\\', '\\hline'].concat(rows, ['\\hline',
+    (sig ? '$\\chi^2/\\nu$ & $' + numPlain(r.chi2, 4) + '/' + r.nu + '$ \\\\' : '$R^2$ & $' + r.r2.toFixed(5) + '$ \\\\'),
+    '\\hline', '\\end{tabular}']).join('\n');
+}
+
+function resultCsv(r, d) {
+  const q = s => stripTags(s).replace(/[\r\n]+/g, ' ');
+  const head = ['# Curve Fit Bench ' + APP_VERSION, '# source: ' + q(S.sourceName), '# model: ' + q(r.name), '# fitted: ' + q(r.formula)];
+  r.params.forEach((nm, j) => head.push('# ' + q(nm) + ' = ' + numPlain(r.p[j], 10) + (r.errs && Number.isFinite(r.errs[j]) ? ' +/- ' + numPlain(r.errs[j], 4) : '')));
+  head.push('# chi2 = ' + numPlain(r.chi2, 8) + ', nu = ' + r.nu + (weightsAreSigma(d) ? ', p = ' + numPlain(pChi2(r.chi2, r.nu), 4) : '') + ', R2 = ' + numPlain(r.r2, 8));
+  const band = curveBand(r, d);
+  head.push(['x', 'y'].concat(d.sigmaX ? ['sigma_x'] : [], d.sigmaY ? ['sigma_y'] : [], ['fit', 'residual'], band ? ['fit_low95', 'fit_high95'] : []).join(','));
+  for (let i = 0; i < d.x.length; i++) {
+    const m = r.evaluate(d.x[i]), h = band ? band(d.x[i]) : 0;
+    head.push([d.x[i], d.y[i]].concat(d.sigmaX ? [d.sigmaX[i]] : [], d.sigmaY ? [d.sigmaY[i]] : [], [m, d.y[i] - m], band ? [m - h, m + h] : []).map(v => numPlain(v, 10)).join(','));
+  }
+  return head.join('\n') + '\n';
+}
+
+function wireResultTools(r, d) {
+  S.diagRun = (S.diagRun || 0) + 1;
+  $('copytex').onclick = () => toClipboard(latexTable(r, d), 'copytex', 'copied');
+  $('savecsv').onclick = () => saveBlob(new Blob([resultCsv(r, d)], { type: 'text/csv' }), baseName() + '_fit.csv', 'savecsv');
+  if (document.getElementById('savepy')) $('savepy').onclick = () =>
+    saveBlob(new Blob([pythonScript(r, d)], { type: 'text/x-python' }), baseName() + '_fit.py', 'savepy');
+  $('diag-btn').onclick = () => {
+    const box = $('diagbox');
+    box.hidden = !box.hidden;
+    $('diag-btn').textContent = box.hidden ? 'errors in detail' : 'hide details';
+    if (!box.hidden && !box.dataset.done) { box.dataset.done = '1'; showDiagnostics(r, d, box); }
+  };
+}
+
+async function showDiagnostics(r, d, box) {
+  const mine = S.diagRun;
+  const R = corrOf(r, d), k = r.params.length;
+  let html = '';
+  if (!R) html += '<p>The data do not fix every parameter of this model separately, so the covariance matrix cannot be computed. Try holding one of them fixed.</p>';
+  else if (k > 1) {
+    let worst = [0, 0, 0];
+    html += '<h4>Correlation between the parameters</h4><table><tr><th></th>' + r.params.map(p => '<th>' + p + '</th>').join('') + '</tr>' +
+      R.map((row, i) => '<tr><th>' + r.params[i] + '</th>' + row.map((v, j) => {
+        if (j < i && Math.abs(v) > Math.abs(worst[2])) worst = [i, j, v];
+        return '<td style="background:color-mix(in srgb,var(--' + (v < 0 ? 'data' : 'fit') + ') ' + (i === j ? 0 : Math.round(Math.abs(v) * 38)) + '%,transparent)">' + v.toFixed(3) + '</td>';
+      }).join('') + '</tr>').join('') + '</table>';
+    if (Math.abs(worst[2]) > 0.95) html += '<p>' + r.params[worst[1]] + ' and ' + r.params[worst[0]] + ' are strongly tied (' + worst[2].toFixed(3) +
+      '): the data fix a combination of them better than either one alone.</p>';
+  }
+  const cap = d.x.length * k * k;
+  if (k > 12 || cap > 400000) { box.innerHTML = html + '<p>Profile errors are offered for up to 12 parameters and moderate file sizes; this fit is larger.</p>'; return; }
+  box.innerHTML = html + '<p>Working out the errors from &chi;&sup2; itself&hellip;</p>';
+  let pr = null;
+  try { pr = await profileErrors(r, d); } catch (e) { pr = null; }
+  if (mine !== S.diagRun) return;
+  if (!pr) { box.innerHTML = html + '<p>The profile errors could not be computed. Close and open this panel to try again.</p>'; delete box.dataset.done; return; }
+  const cell = (s, sign) => (s.e !== undefined ? sign + num(s.e, 3) : s.open === 'limit' ? 'physical limit' : 'not bounded');
+  html += '<h4>Errors from &chi;&sup2; (profile likelihood, 1&sigma;)</h4><table><tr><th></th><th>value</th><th>symmetric</th><th>down</th><th>up</th></tr>' +
+    r.params.map((nm, j) => '<tr><th>' + nm + '</th><td>' + num(r.p[j], 6) + '</td><td>&plusmn; ' + num(r.errs ? r.errs[j] : NaN, 3) + '</td><td>' +
+      cell(pr.rows[j].minus, '&minus;') + '</td><td>' + cell(pr.rows[j].plus, '+') + '</td></tr>').join('') + '</table>' +
+    '<p>Each parameter is moved and the others refitted until &chi;&sup2; rises by ' + (weightsAreSigma(d) ? 'one' : '&chi;&sup2;/&nu;') +
+    '. If down and up differ from the symmetric error, quote these instead.</p>';
+  if (pr.better) html += '<p style="color:var(--warn)">A lower &chi;&sup2; was found while doing this, so the fit above is not the best one for this model. Give it other starting values.</p>';
+  box.innerHTML = html;
+}
+
 function renderSecondCard() {
   const box = $('result3');
   const d2 = S.data2;
@@ -10399,6 +11183,7 @@ function glossaryHtml(r, d) {
     ['χ²/N', 'The same χ² divided by the raw point count instead of ν. It does not charge for parameters, so it always improves as you add them — useful as a plain average miss per point, not as a way to choose between models.'],
     ['R²', 'The fraction of the spread in y that the curve accounts for. 1 is perfect. It rises with every extra parameter, so it is a description, never a tie-breaker.'],
     ['RMSE', 'Root-mean-square residual, in your y units — the typical vertical distance from a point to the curve. ' + (Number.isFinite(r.rmse) ? 'Here about ' + numPlain(r.rmse, 3) + ' ' + (S.labels.y && S.labels.y !== 'y' ? 'in y' : 'y-units') + '.' : '')],
+    ['p', 'Probability that a correct model with correct errors gives a χ² at least this large. Below about 0.01 the model or the errors are doubtful; above 0.99 the errors are probably too large.'],
     ['AICc', 'Information criterion: goodness of fit with an explicit charge per parameter, corrected for small samples. Only differences matter — a model ~2 lower is mildly preferred, ~10 lower is decisive. Negative values are normal.'],
     ['± on a parameter', 'One standard error, from the square root of the covariance matrix diagonal. Roughly: the true value sits within ±1 of these about 68% of the time' + (sig ? '.' : ', assuming the scatter you see is representative — with no σ column it is inferred from the residuals themselves.')],
     ['the residual strip', sig
@@ -10428,7 +11213,7 @@ function copyResult() {
   const d = S.data;
   const lines = [
     '# Curve Fit Bench — ' + r.name,
-    '# source: ' + S.sourceName + '   N = ' + d.x.length + (d.sigma ? '   (sigma column supplied)' : '   (unit weights)'),
+    '# source: ' + S.sourceName + '   N = ' + d.x.length + '   (weights: ' + (d.sigmaX ? 'effective variance, errors on x' + (d.sigmaY ? ' and y' : '') : weightLabel(d)) + ')',
     (r.form ? 'form:   ' + stripTags(r.form) : ''),
     'fitted: ' + stripTags(r.formula),
     ''
@@ -10440,6 +11225,7 @@ function copyResult() {
   lines.push('');
   lines.push('  chi2      = ' + numPlain(r.chi2, 6));
   lines.push('  chi2/nu   = ' + numPlain(r.redChi2, 6) + '   (nu = ' + r.nu + ')');
+  if (weightsAreSigma(d)) lines.push('  p-value   = ' + numPlain(pChi2(r.chi2, r.nu), 4));
   lines.push('  chi2/N    = ' + numPlain(r.chi2PerN, 6));
   lines.push('  R^2       = ' + (Number.isFinite(r.r2) ? r.r2.toFixed(8) : 'NaN'));
   lines.push('  RMSE      = ' + numPlain(r.rmse, 6));
@@ -10450,11 +11236,11 @@ function copyResult() {
 function copyFittedCsv() {
   const r = S.results[S.selected], d = S.data;
   if (!r) return;
-  const rows = ['x,y' + (d.sigma ? ',sigma' : '') + ',fit,residual'];
+  const rows = ['x,y' + (d.sigmaY ? ',sigma' : '') + ',fit,residual'];
   for (let i = 0; i < d.x.length; i++) {
     const m = r.evaluate(d.x[i]);
     rows.push([numPlain(d.x[i], 10), numPlain(d.y[i], 10)]
-      .concat(d.sigma ? [numPlain(d.sigma[i], 10)] : [])
+      .concat(d.sigmaY ? [numPlain(d.sigmaY[i], 10)] : [])
       .concat([numPlain(m, 10), numPlain(d.y[i] - m, 10)]).join(','));
   }
   toClipboard(rows.join('\n'), 'copycsv', 'copied');
@@ -10472,7 +11258,7 @@ function renderTable() {
   const tb = document.querySelector('#ranktable tbody');
   tb.innerHTML = '';
   if (!S.results.length) {
-    tb.innerHTML = '<tr><td colspan="8" class="empty">nothing fitted yet</td></tr>';
+    tb.innerHTML = '<tr><td colspan="9" class="empty">nothing fitted yet</td></tr>';
     return;
   }
   const LIMIT = 10;
@@ -10540,16 +11326,20 @@ function animateCurve() {
 /* ---------- pipeline ---------- */
 function rebuildColumnPickers() {
   const t = S.table;
-  const opts = i => '<option value="' + i + '">' + (t.header && t.header[i] ? t.header[i] : 'column ' + (i + 1)) + '</option>';
+  const opts = i => '<option value="' + i + '">' + (t.header && t.header[i] ? escapeHtml(t.header[i]) : 'column ' + (i + 1)) + '</option>';
   let html = '';
   for (let i = 0; i < t.ncol; i++) html += opts(i);
   $('colx').innerHTML = html;
   $('coly').innerHTML = html;
   $('colsig').innerHTML = '<option value="-1">none</option>' + html;
   $('coly2').innerHTML = '<option value="-1">none — one dataset</option>' + html;
+  $('colsigx').innerHTML = '<option value="-1">none</option>' + html;
   $('colx').value = String(S.cols.x);
   $('coly').value = String(S.cols.y);
   $('colsig').value = String(S.cols.sig);
+  if (S.cols.sigx >= t.ncol) S.cols.sigx = -1;
+  $('colsigx').value = String(S.cols.sigx);
+  $('colsigx').parentElement.hidden = t.ncol < 3;
   if (S.cols.y2 >= t.ncol) S.cols.y2 = -1;
   $('coly2').value = String(S.cols.y2);
   $('coly2').parentElement.hidden = t.ncol < 3 || S.cols.grp >= 0;
@@ -10631,48 +11421,35 @@ function sweepBranches(x) {
 
 function extractData() {
   const t = S.table;
-  const x = [], y = [], sg = [], keep = [];
   // Long form ("dataset,x,y" with the runs stacked) splits on a label column;
   // wide form (x, y, y2) splits on a second y column. Only one at a time.
   const useGrp = S.cols.grp >= 0 && S.grpA !== '';
   const useY2 = !useGrp && S.cols.y2 >= 0 && S.cols.y2 !== S.cols.y;
-  const y2 = [];
-  const bx0 = [], by0 = [];
+  const hasS = S.cols.sig >= 0, hasX = S.cols.sigx >= 0;
+  let first = [], second = [];
   let dropped = 0;
   for (let ri = 0; ri < t.rows.length; ri++) {
     const row = t.rows[ri];
-    const xv = row[S.cols.x], yv = row[S.cols.y];
-    const sv = S.cols.sig >= 0 ? row[S.cols.sig] : null;
-    if (!Number.isFinite(xv) || !Number.isFinite(yv)) { dropped++; continue; }
-    if (S.cols.sig >= 0 && (!Number.isFinite(sv) || sv <= 0)) { dropped++; continue; }
+    const q = { x: row[S.cols.x], y: row[S.cols.y], s: hasS ? row[S.cols.sig] : 0, sx: hasX ? row[S.cols.sigx] : 0 };
+    if (!Number.isFinite(q.x) || !Number.isFinite(q.y)) { dropped++; continue; }
+    // an error of zero on x is an exact x; an error of zero on y is not a weight
+    if (hasX && (!Number.isFinite(q.sx) || q.sx < 0)) { dropped++; continue; }
+    if (hasS && (!Number.isFinite(q.s) || (hasX ? q.s < 0 : q.s <= 0))) { dropped++; continue; }
     if (useGrp) {
       const lab = groupLabelAt(t, S.cols.grp, ri);
-      if (lab === S.grpB && S.grpB !== '' && S.grpB !== S.grpA) { bx0.push(xv); by0.push(yv); continue; }
+      if (lab === S.grpB && S.grpB !== '' && S.grpB !== S.grpA) { second.push(q); continue; }
       if (lab !== S.grpA) continue;
     }
-    x.push(xv); y.push(yv);
-    if (useY2) y2.push(row[S.cols.y2]);
-    if (S.cols.sig >= 0) sg.push(sv);
-    keep.push(true);
+    if (useY2) second.push({ x: q.x, y: row[S.cols.y2], s: 0, sx: q.sx });
+    first.push(q);
   }
   // A loop in x: offer the branch split, and take it if it has been asked for.
-  const loopSeen = (!useGrp && !useY2) ? sweepBranches(x) : null;
+  const loopSeen = (!useGrp && !useY2) ? sweepBranches(first.map(q => q.x)) : null;
   S.loopSeen = !!loopSeen;
-  let loopInfo = null;
-  if (loopSeen && S.loopSplit) {
-    loopInfo = loopSeen;
-    const ax = [], ay = [], asg = [];
-    for (let i = 0; i < x.length; i++) {
-      if (loopInfo.dir[i] > 0) {
-        ax.push(x[i]); ay.push(y[i]); if (S.cols.sig >= 0) asg.push(sg[i]);
-      } else { bx0.push(x[i]); by0.push(y[i]); }
-    }
-    x.length = 0; y.length = 0; sg.length = 0; keep.length = 0;
-    for (let i = 0; i < ax.length; i++) {
-      x.push(ax[i]); y.push(ay[i]);
-      if (S.cols.sig >= 0) sg.push(asg[i]);
-      keep.push(true);
-    }
+  const loopInfo = loopSeen && S.loopSplit ? loopSeen : null;
+  if (loopInfo) {
+    second = first.filter((q, i) => !(loopInfo.dir[i] > 0));
+    first = first.filter((q, i) => loopInfo.dir[i] > 0);
   }
 
   S.seriesLabel = {
@@ -10683,27 +11460,29 @@ function extractData() {
   };
   // estimate and subtract the baseline before anything else looks at y
   S.baseline = null; S.rawY = null;
-  if (x.length && S.bg.mode !== 'none') {
+  if (first.length && S.bg.mode !== 'none') {
     let base = null;
-    try { base = computeBaseline(x, y, S.bg.mode, S.bg); }
+    try { base = computeBaseline(first.map(q => q.x), first.map(q => q.y), S.bg.mode, S.bg); }
     catch (e) { base = null; if (typeof console !== 'undefined') console.error('baseline failed:', e); }
     if (base) {
-      S.rawY = y.slice();
+      S.rawY = first.map(q => q.y);
       S.baseline = base;
-      for (let i = 0; i < y.length; i++) y[i] = y[i] - base[i];
+      first.forEach((q, i) => { q.y -= base[i]; });
     }
   }
-  for (let i = 0; i < x.length; i++) keep[i] = inFitRange(x[i], y[i]);
-  S.dataAll = x.length ? { x: x, y: y, sigma: S.cols.sig >= 0 ? sg : null, keep: keep } : null;
+  const pack = (rows, sig) => {
+    const d = { x: rows.map(q => q.x), y: rows.map(q => q.y), sigma: sig ? rows.map(q => q.s) : null };
+    d.sigmaY = d.sigma;
+    // d.sigma becomes the combined error once a curve, and so a slope, is known
+    d.sigmaX = hasX && S.wmode === 'auto' && rows.some(q => q.sx > 0) ? rows.map(q => q.sx) : null;
+    return d;
+  };
   // the fit sees only the selected window; the plot still shows everything
-  const fx = [], fy = [], fs = [];
-  for (let i = 0; i < x.length; i++) {
-    if (!keep[i]) continue;
-    fx.push(x[i]); fy.push(y[i]);
-    if (S.cols.sig >= 0) fs.push(sg[i]);
-  }
-  S.data = fx.length ? { x: fx, y: fy, sigma: S.cols.sig >= 0 ? fs : null } : null;
-  S.excluded = x.length - fx.length;
+  const keep = first.map(q => inFitRange(q.x, q.y));
+  S.dataAll = first.length ? Object.assign(pack(first, hasS), { keep: keep }) : null;
+  const used = first.filter((q, i) => keep[i]);
+  S.data = used.length ? pack(used, hasS) : null;
+  S.excluded = first.length - used.length;
 
   // The second dataset keeps its own x — in long form the two runs need not
   // even be measured at the same points. Only the x window is shared; the y
@@ -10712,22 +11491,38 @@ function extractData() {
   S.data2 = null; S.dataAll2 = null;
   if (useGrp || useY2 || loopInfo) {
     const r = S.range;
-    const ax = [], ay = [], akeep = [];
-    const srcX = (useGrp || loopInfo) ? bx0 : x;
-    const srcY = (useGrp || loopInfo) ? by0 : y2;
-    for (let i = 0; i < srcX.length; i++) {
-      if (!Number.isFinite(srcY[i])) continue;
-      ax.push(srcX[i]); ay.push(srcY[i]);
-      akeep.push(!((r.x0 !== null && srcX[i] < r.x0) || (r.x1 !== null && srcX[i] > r.x1)));
-    }
-    if (ax.length) {
-      S.dataAll2 = { x: ax, y: ay, sigma: null, keep: akeep };
-      const bx = [], by = [];
-      for (let i = 0; i < ax.length; i++) if (akeep[i]) { bx.push(ax[i]); by.push(ay[i]); }
-      if (bx.length >= 3) S.data2 = { x: bx, y: by, sigma: null };
+    const rows = second.filter(q => Number.isFinite(q.y));
+    const sig2 = hasS && !useY2;                    // σ belongs to y, not to y₂
+    const k2 = rows.map(q => !((r.x0 !== null && q.x < r.x0) || (r.x1 !== null && q.x > r.x1)));
+    if (rows.length) {
+      S.dataAll2 = Object.assign(pack(rows, sig2), { keep: k2 });
+      const in2 = rows.filter((q, i) => k2[i]);
+      if (in2.length >= 3) S.data2 = pack(in2, sig2);
     }
   }
   return dropped;
+}
+
+/* Identifies exactly the points being fitted, errors included. */
+function dataKey(d) {
+  let h = 2166136261;
+  const buf = new DataView(new ArrayBuffer(8));
+  const eat = v => { buf.setFloat64(0, v); h = Math.imul(h ^ buf.getUint32(0), 16777619); h = Math.imul(h ^ buf.getUint32(4), 16777619); };
+  [d.x, d.y, d.sigmaY, d.sigmaX].forEach(a => { eat(a ? a.length : -1); if (a) a.forEach(eat); });
+  return d.x.length + ':' + (h >>> 0);
+}
+
+/* The automatic search with errors on x. The slope needed to carry them over to
+   y comes from the best curve so far, so the search runs, the errors are
+   combined, and it runs again with every model on the same footing. */
+async function runFitsXY(d, options) {
+  if (!d.sigmaX || S.wmode !== 'auto') return runFits(d, options);
+  d.sigma = d.sigmaY;
+  let res = await runFits(d, options);
+  if (!res.length) return res;
+  d.sigma = effSigma(d, res[0].evaluate);
+  res = await runFits(d, options);
+  return res;
 }
 
 function setStatus(html, bad) {
@@ -10756,7 +11551,8 @@ function refit(animate) {
     '<span class="k">N</span> ' + d.x.length + (dropped ? '  <span class="k">skipped</span> ' + dropped : '') +
     '<br><span class="k">x</span> ' + numPlain(Math.min.apply(null, d.x), 4) + ' … ' + numPlain(Math.max.apply(null, d.x), 4) +
     '<br><span class="k">y</span> ' + numPlain(Math.min.apply(null, d.y), 4) + ' … ' + numPlain(Math.max.apply(null, d.y), 4) +
-    '<br><span class="k">wt</span> ' + weightLabel(d) +
+    '<br><span class="k">wt</span> ' + (d.sigmaX && S.wmode === 'auto' ? (d.sigmaY ? 'σ on y and on x' : 'σ on x only') + ', effective variance' : weightLabel(d)) +
+    (S.table.decComma ? '<br><span class="k">note</span> commas read as decimal points' : '') +
     (function () {
       const nz = estimateNoise(d.x, d.y);
       return nz > 0 ? '<br><span class="k">noise</span> &plusmn;' + numPlain(nz, 3) +
@@ -10804,7 +11600,7 @@ function refit(animate) {
       try { res = await runCustomFits(d); } catch (e) { res = []; }
     } else {
       try {
-        res = await runFits(d, { groups: S.groups, criterion: S.criterion, penalize: S.penalize });
+        res = await runFitsXY(d, { groups: S.groups, criterion: S.criterion, penalize: S.penalize });
       } catch (e) { res = []; }
     }
     // the second dataset, when there is one — same models, its own ranking
@@ -10813,7 +11609,7 @@ function refit(animate) {
       try {
         res2 = S.mode === 'manual'
           ? await runCustomFits(S.data2, true)
-          : await runFits(S.data2, { groups: S.groups, criterion: S.criterion, penalize: S.penalize });
+          : await runFitsXY(S.data2, { groups: S.groups, criterion: S.criterion, penalize: S.penalize });
       } catch (e) { res2 = []; }
     }
     if (myGen !== FIT_TOKEN) return;  // superseded — a newer fit is on its way
@@ -10847,7 +11643,13 @@ function refit(animate) {
 
 /* ---------- manual mode: fit the user's own equations ---------- */
 async function runCustomFits(d, quiet) {
+  // With errors on x the first pass uses the y errors alone, or equal weights;
+  // the effective-variance fit starts from there.
+  const withX = !!d.sigmaX && S.wmode === 'auto';
+  if (withX) d.sigma = d.sigmaY;
+  const w0Given = weightsAreSigma(d);
   const w = weightsFor(d);
+  if (withX && !d.sigma) d.sigma = d.x.map(() => 1);
   const sigmaGiven = weightsAreSigma(d);
   const n = d.x.length;
   const lines = $('equations').value.split('\n')
@@ -10860,14 +11662,14 @@ async function runCustomFits(d, quiet) {
     const line = lines[li];
     await breathe();
     let f;
-    try { f = await fitEquation(line, d.x, d.y, w, sigmaGiven); }
+    try { f = await fitEquation(line, d.x, d.y, w, w0Given); }
     catch (e) { errors.push({ src: line, msg: e.message }); continue; }
     if (f.error) { errors.push({ src: line, msg: f.error }); continue; }
     // Iteratively reweighted least squares: down-weight whatever the fit cannot
     // explain, then fit again. Two passes is enough to shed spikes without
     // quietly discarding real structure.
-    let rejected = 0;
-    if (S.robust) {
+    let rejected = 0, keptMask = null;
+    if (S.robust && !withX) {
       let cur = f, wr = w;
       for (let pass = 0; pass < 2; pass++) {
         const resid = d.x.map((xv, i) => d.y[i] - cur.evaluate(xv));
@@ -10879,7 +11681,7 @@ async function runCustomFits(d, quiet) {
       }
       rejected = wr.filter(v => v === 0).length;
       f = cur;
-      var keptMask = wr.map(v => v !== 0);
+      keptMask = wr.map(v => v !== 0);
       // report chi2 on the ORIGINAL weights, excluding only the rejected points,
       // so the number still means something
       let c2 = 0, used = 0;
@@ -10891,7 +11693,15 @@ async function runCustomFits(d, quiet) {
       f = Object.assign({}, f, { chi2: c2, nUsed: used });
     }
 
-    const nu = Math.max(n - f.k, 1);
+    let sigEff = null;
+    if (withX) {
+      let fx = null;
+      try { fx = await fitEffVar(f, d); } catch (e) { rethrowIfSuperseded(e); fx = null; }
+      if (!fx) { errors.push({ src: line, msg: 'the fit with errors on x did not converge — try giving starting values' }); continue; }
+      f = fx; sigEff = effSigma(d, f.evaluate); rejected = 0;
+    }
+    const nUse = n - rejected;
+    const nu = Math.max(nUse - f.k, 1);
     const map = Object.create(null);
     f.allNames.forEach((nm, i) => { map[nm] = f.allValues[i]; });
     const fixedNote = (f.fixedNames && f.fixedNames.length)
@@ -10901,8 +11711,9 @@ async function runCustomFits(d, quiet) {
       id: 'custom' + li, name: f.eq.expr, group: 'yours', k: f.k,
       kEff: f.k, redChi2Eff: f.chi2 / nu, searched: 0,
       params: f.names, p: f.p, errs: f.errs,
-      chi2: f.chi2, nu: nu, redChi2: f.chi2 / nu, chi2PerN: f.chi2 / n, rejected: rejected,
-      keptMask: (typeof keptMask !== 'undefined') ? keptMask : null,
+      chi2: f.chi2, nu: nu, redChi2: f.chi2 / nu, chi2PerN: f.chi2 / nUse, rejected: rejected,
+      keptMask: rejected ? keptMask : null, sigEff: sigEff, expr: f.eq.expr, bounds: { lo: f.eq.lo, hi: f.eq.hi },
+      held: Object.fromEntries((f.fixedNames || []).map(nm => [nm, map[nm]])),
       formula: 'y = ' + substituteExpr(f.eq.expr, map) + fixedNote,
       form: 'y = ' + substituteExpr(f.eq.expr, {}),
       typed: 'y = ' + f.eq.expr,
@@ -10923,13 +11734,13 @@ async function runCustomFits(d, quiet) {
 
   // the best model the bench would have chosen on its own, for comparison
   if (S.compareAuto) {
-    const key = dataSignature() + '|' + (d.sigma ? 's' : 'n') + '|' +
+    const key = dataKey(d) + '|' + S.wmode + '|' +
       JSON.stringify(S.groups) + '|' + S.criterion + '|' + S.penalize;
     let auto = [];
     if (S.autoCache && S.autoCache.key === key) auto = S.autoCache.result;
     else {
       try {
-        auto = await runFits(d, { groups: S.groups, criterion: S.criterion, penalize: S.penalize });
+        auto = await runFitsXY(d, { groups: S.groups, criterion: S.criterion, penalize: S.penalize });
       } catch (e) { auto = []; }
       S.autoCache = { key: key, result: auto };
     }
@@ -10955,8 +11766,7 @@ async function runCustomFits(d, quiet) {
     const nEff = cnt || n;
     r.r2 = sstot > 0 ? 1 - ssres / sstot : NaN;
     r.rmse = Math.sqrt(ssres / nEff);
-    r.aicc = nEff * Math.log(Math.max(ssres / nEff, 1e-300)) + 2 * r.k + (2 * r.k * (r.k + 1)) / Math.max(nEff - r.k - 1, 1);
-    r.bic = nEff * Math.log(Math.max(ssres / nEff, 1e-300)) + r.k * Math.log(nEff);
+    Object.assign(r, scoreCriteria(nEff, r.chi2, r.k, sigmaGiven));
     r.rank = S.criterion === 'aicc' ? r.aicc : S.criterion === 'bic' ? r.bic : r.redChi2;
     // The same check the automatic search applies: a component whose width has
     // collapsed below the sample spacing spikes through one point and back. In
@@ -10985,10 +11795,18 @@ function applyMode() {
 }
 
 /* Does a header name look like an uncertainty on y? */
+/* An error on x says so in its name; it must never be taken for one on y. */
+const X_ERROR_NAME = /^(d_?x|s_?x|e_?x|ex|x_?(err|error|errors|unc|sigma|sd|std)|(sigma|err|error|unc|std|sd|delta|σ|Δ|δ)[ _(-]*x)(?![a-z])/i;
+function sigmaXHeaderIndex(header, ncol) {
+  if (!header) return -1;
+  for (let i = 1; i < ncol; i++) if (X_ERROR_NAME.test(String(header[i] || '').trim())) return i;
+  return -1;
+}
 function sigmaHeaderIndex(header, ncol) {
   if (!header) return -1;
   for (let i = 2; i < ncol; i++) {
     const h = String(header[i] || '').trim().toLowerCase();
+    if (X_ERROR_NAME.test(h)) continue;
     if (/^(sigma|σ|sd|std|stdev|stddev|err|error|errors|unc|uncert|uncertainty|dy|sy|e_?y|y_?err|y_?error|yerr|±)\b/.test(h)
       || /(sigma|error|uncert|stdev|_err|_sd)/.test(h)) return i;
   }
@@ -11002,7 +11820,7 @@ function showColumnQuestion(kind, idx) {
   const label = i => (t.header && t.header[i]) ? '“' + escapeHtml(t.header[i]) + '”' : 'column ' + (i + 1);
   box.hidden = false;
   if (kind === 'ask') {
-    $('colask-q').innerHTML = t.ncol + ' columns found. Is ' + label(2) +
+    $('colask-q').innerHTML = t.ncol + ' columns found. Is ' + label(idx) +
       ' the <strong>uncertainty σ on y</strong>? If it is, χ² gets weighted by it and χ²/ν ≈ 1 becomes meaningful.';
     $('colask-yes').textContent = 'yes — it is σ';
     $('colask-no').textContent = 'no — just x and y';
@@ -11014,7 +11832,7 @@ function showColumnQuestion(kind, idx) {
   }
 }
 $('colask-yes').addEventListener('click', () => {
-  S.cols.sig = S.askIdx >= 0 ? S.askIdx : 2;
+  S.cols.sig = S.askIdx;
   $('colsig').value = String(S.cols.sig);
   $('colask').hidden = true;
   refit();
@@ -11057,9 +11875,15 @@ function loadText(text, name, labels, scales) {
   // or the person saying so. Silently weighting by the wrong column is worse
   // than not weighting at all.
   const sigIdx = sigmaHeaderIndex(S.table.header, S.table.ncol);
-  S.askIdx = sigIdx >= 0 ? sigIdx : 2;
+  S.cols.sigx = sigmaXHeaderIndex(S.table.header, S.table.ncol);
+  if (S.cols.y === S.cols.sigx) {                  // x, dx, y, dy
+    const free = numericCols.filter(j => j !== S.cols.x && j !== S.cols.sigx && j !== sigIdx);
+    if (free.length) S.cols.y = free[0]; else S.cols.sigx = -1;
+  }
+  const spare = numericCols.filter(j => j !== S.cols.x && j !== S.cols.y && j !== S.cols.sigx);
+  S.askIdx = sigIdx >= 0 ? sigIdx : (spare.length ? spare[0] : -1);
   if (sigIdx >= 0) { S.cols.sig = sigIdx; showColumnQuestion('confirm', sigIdx); }
-  else if (S.table.ncol >= 3) { S.cols.sig = -1; showColumnQuestion('ask', 2); }
+  else if (S.askIdx >= 0) { S.cols.sig = -1; showColumnQuestion('ask', S.askIdx); }
   else { S.cols.sig = -1; showColumnQuestion(null); }
   S.sourceName = name || 'pasted data';
   S.labelsLocked = !!labels;
@@ -11074,7 +11898,7 @@ function loadText(text, name, labels, scales) {
   // rather than silently refitting a stale formula to different numbers.
   const sig = dataSignature();
   if (!S.booting && sig !== S.lastDataSig) {
-    $('equations').value = '';
+    if (!S.linkEq) $('equations').value = ''; // one opened from the Advanced page waits for the reader's data
     $('eqerrors').innerHTML = '';
     // Axis scales belong to the dataset that was on the plot, not to the app.
     // Carrying a log axis over to a new file quietly hides every zero and
@@ -11137,7 +11961,7 @@ function recordHistory(r, d) {
     redChi2: r.redChi2,
     k: r.k,
     scales: { x: S.scales.x, y: S.scales.y },
-    cols: { x: S.cols.x, y: S.cols.y, sig: S.cols.sig, y2: S.cols.y2, grp: S.cols.grp },
+    cols: { x: S.cols.x, y: S.cols.y, sig: S.cols.sig, sigx: S.cols.sigx, y2: S.cols.y2, grp: S.cols.grp },
     grpA: S.grpA, grpB: S.grpB,
     loopSplit: S.loopSplit,
     equations: S.mode === 'manual' ? $('equations').value.slice(0, 4000) : '',
@@ -11210,6 +12034,7 @@ function restoreHistory(i) {
   S.table = parseTable(h.data);
   if (h.cols) {
     S.cols.x = h.cols.x; S.cols.y = h.cols.y; S.cols.sig = h.cols.sig;
+    S.cols.sigx = h.cols.sigx === undefined ? -1 : h.cols.sigx;
     S.cols.y2 = h.cols.y2 === undefined ? -1 : h.cols.y2;
     S.cols.grp = h.cols.grp === undefined ? -1 : h.cols.grp;
   }
@@ -11249,6 +12074,7 @@ $('resetall').addEventListener('click', function () {
 });
 
 function doResetEverything() {
+  S.linkEq = false;
   S.range = { x0: null, x1: null, y0: null, y1: null };
   S.bg = { mode: 'none', order: 3, logLambda: 5, p: 0.01 };
   S.wmode = 'auto';
@@ -11287,7 +12113,8 @@ function doResetEverything() {
   S.table = { rows: [], header: null, ncol: 0 };
   S.data = null; S.dataAll = null; S.baseline = null; S.rawY = null;
   S.results = []; S.compare = null; S.selected = 0;
-  S.cols.y2 = -1;
+  S.cols.y2 = -1; S.cols.sig = -1; S.cols.sigx = -1;
+  S.showBand = false; $('tg-band').setAttribute('aria-pressed', 'false');
   S.cols.grp = -1; S.grpA = ''; S.grpB = '';
   $('grpfield').hidden = true; $('grppick').hidden = true;
   S.data2 = null; S.dataAll2 = null; S.results2 = []; S.selected2 = 0;
@@ -11393,11 +12220,12 @@ $('colgrp').addEventListener('change', e => {
   });
 });
 
-['colx', 'coly', 'colsig', 'coly2'].forEach(id => {
+['colx', 'coly', 'colsig', 'colsigx', 'coly2'].forEach(id => {
   $(id).addEventListener('change', () => {
     S.cols.x = Number($('colx').value);
     S.cols.y = Number($('coly').value);
     S.cols.sig = Number($('colsig').value);
+    S.cols.sigx = Number($('colsigx').value);
     S.cols.y2 = Number($('coly2').value);
     if (S.cols.y2 === S.cols.y) { S.cols.y2 = -1; $('coly2').value = '-1'; }
     S.labelsLocked = false;
@@ -11589,6 +12417,11 @@ $('tg-comp').addEventListener('click', function () {
   S.showComponents = !S.showComponents;
   this.setAttribute('aria-pressed', S.showComponents ? 'true' : 'false');
   S.anim = 1; render(); saveState();
+});
+$('tg-band').addEventListener('click', function () {
+  S.showBand = !S.showBand;
+  this.setAttribute('aria-pressed', S.showBand ? 'true' : 'false');
+  S.anim = 1; render();
 });
 $('tg-connect').addEventListener('click', function () {
   S.connect = !S.connect; this.setAttribute('aria-pressed', S.connect ? 'true' : 'false'); render(); saveState();
@@ -12298,6 +13131,23 @@ const STARTER_EQUATIONS = [
   '# A*exp(-x/tau) + c ; A=1000, tau=10'
 ].join('\n');
 
+/* Opened from the Advanced equations page: the address carries one equation and
+   a small example, after the #, so it is never sent to a server. It is treated
+   as typed text: only plain characters and numbers are accepted. */
+function openFromLink() {
+  let q;
+  try { q = new URLSearchParams(location.hash.slice(1)); } catch (e) { return false; }
+  const eq = q.get('eq') || '', rows = (q.get('d') || '').split(';').map(r => r.split(',').map(Number));
+  if (!eq || eq.length > 1500 || !/^[\x20-\x7e]+$/.test(eq) || rows.length < 5 || rows.length > 400 || rows.some(r => r.length !== 3 || !r.every(Number.isFinite))) return false;
+  try { parseEquationLine(eq); } catch (e) { return false; }
+  history.replaceState(null, '', location.pathname);
+  const text = 'x,y,sigma\n' + rows.map(r => r.join(',')).join('\n'), ax = q.get('log') === '1' ? 'log' : 'lin';
+  document.querySelectorAll('#samples .chip').forEach(c => c.setAttribute('aria-pressed', 'false'));
+  S.compareAuto = false; $('cmp-auto').checked = false; // the reader has chosen; no search needed
+  S.linkEq = true; S.mode = 'manual'; $('paste').value = text; $('equations').value = eq; applyMode();
+  loadText(text, 'simulated example', { x: 'x', y: 'y' }, { x: ax, y: 'lin' });
+  return true;
+}
 (function boot() {
   clearStoredSession();
   loadHistory();
@@ -12329,7 +13179,7 @@ if ($('matcount')) $('matcount').textContent = libDomainCount('mat') + ' models'
   const s0 = SAMPLES[0];
   $('paste').value = s0.text;
   chipWrap.firstChild.setAttribute('aria-pressed', 'true');
-  loadText(s0.text, s0.name + ' (sample)', { x: s0.xlabel, y: s0.ylabel }, s0.scales);
+  if (!openFromLink()) loadText(s0.text, s0.name + ' (sample)', { x: s0.xlabel, y: s0.ylabel }, s0.scales);
   S.booting = false;
 })();
 </script>

@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'none'; media-src 'none'; object-src 'none'; frame-src 'none'; worker-src 'none'; manifest-src 'self'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Advanced equations · Curve Fit Bench</title>
+<meta name="description" content="177 advanced fitting equations from particle physics, astrophysics, spectroscopy, chemistry, biology, geophysics and statistics, each tested and ready to open in the free bench.">
+<link rel="icon" href="assets/img/logo.svg" type="image/svg+xml">
+<link rel="canonical" href="https://curvefitbench.github.io/advanced.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Advanced equations · Curve Fit Bench">
+<meta property="og:description" content="177 advanced fitting equations from particle physics, astrophysics, spectroscopy, chemistry, biology, geophysics and statistics, each tested and ready to open in the free bench.">
+<meta property="og:image" content="https://curvefitbench.github.io/assets/img/complex-fit.png">
+<meta property="og:site_name" content="Curve Fit Bench">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="author" content="Shivani Malvi, Satyajit Puhan">
+<meta name="keywords" content="curve fitting, data fitter, curve fitter, online curve fitting, online data fitting, fit data online, free curve fitting software, least squares, nonlinear fit, nonlinear regression, physics data analysis, condensed matter, materials science, spectroscopy fitting, peak fitting, BCS fit, Tauc plot, online fitting tool">
+<link rel="stylesheet" href="assets/fonts/site-fonts.css">
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="topbar">
+  <div class="wrap">
+    <span>Developed by <a href="about.html"><b>Shivani Malvi</b> &amp; <b>Satyajit Puhan</b></a></span>
+    <span class="tb-r"><a href="changelog.html"><b>New: version 1.2</b></a> · Free for research &amp; teaching · no sign-up · nothing to install</span>
+  </div>
+</div>
+<header class="site-head">
+  <div class="wrap">
+    <a class="brand" href="index.html"><img src="assets/img/logo.svg" alt="">Curve Fit Bench</a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+    <nav class="nav" id="site-nav" aria-label="Main">
+      <a href="index.html">Home</a><a href="features.html">Features</a><a href="models.html">Models</a><a href="advanced.html" aria-current="page">Advanced</a><a href="special.html">Special cases</a><a href="benchmark.html">Benchmark</a><a href="docs.html">Docs</a><a href="about.html">About</a>
+      <a class="plans" href="plans.html">Plans &amp; licensing</a>
+      <a class="btn btn-primary btn-sm" href="app/">Launch the bench</a>
+    </nav>
+  </div>
+</header>
+<main id="main">
+<style>
+.adv{display:flex;flex-direction:column}.adv h3{margin-bottom:4px}.adv-curve{margin:0 0 10px}.adv-curve svg{display:block;width:100%;height:74px;background:var(--paper-2);border-radius:7px}
+.adv-curve path{fill:none;stroke:var(--data);stroke-width:2;vector-effect:non-scaling-stroke;stroke-linejoin:round}.adv-curve span{font-size:12px;color:var(--ink-3)}
+.adv .adv-st{font:12px/1.5 var(--mono);color:var(--ink-3);margin:8px 0 12px;overflow-wrap:anywhere}.adv-act{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto}
+</style>
+<section class="page-hero">
+  <div class="wrap">
+    <span class="eyebrow">Advanced equations</span>
+    <h1>177 equations for specialised work.</h1>
+    <p class="lead">These come on top of the 442 models in the library, from 11 fields: resonances and form factors, dark-matter halos, enzyme kinetics, sea waves and more. Choose one, open it in the bench and put in your own data.</p>
+  </div>
+</section>
+<section style="padding-top:clamp(28px,4vw,44px)">
+  <div class="wrap">
+    <div class="filters">
+      <label class="search" for="adv-q"><span class="muted" aria-hidden="true">⌕</span><input id="adv-q" type="search" placeholder="Search: Flatté, NFW, Karplus, Theis, dose…" autocomplete="off"></label>
+      <span class="count" id="adv-count" aria-live="polite"></span>
+    </div>
+    <div class="chips" id="adv-chips" aria-label="Filter by field"></div>
+    <div class="mlist" id="adv-list"></div>
+    <div class="more-row"><button class="btn btn-ghost" id="adv-more" type="button" hidden>Show more</button></div>
+    <h2 style="margin-top:48px">How to use them</h2>
+    <ul class="ticks">
+      <li><b>Open in the bench</b> loads the equation with simulated example data. Paste your own data over it. The equation stays.</li>
+      <li>The numbers after the equation are starting values and limits. Change the starting values to suit your data, above all the position of a peak or an edge.</li>
+      <li>A value marked “held” is a known constant, such as a particle mass or a temperature. Set it to your own case.</li>
+      <li>The automatic search does not try these. You choose them because you know the physics.</li>
+    </ul>
+    <h2 style="margin-top:36px">How they were tested</h2>
+    <p>Every equation was fitted to simulated data with known parameters and noise, starting from values up to 25% wrong (peak and edge positions closer). All 177 fits came back to the true parameters, within the errors expected. The values also agree with a separate calculation in SciPy, and about forty were compared with known results, such as the strong coupling at the Z mass and the exact Ising solution.</p>
+    <p>No list can hold every equation in science. If yours is missing, type it in the bench, or <a href="mailto:puhansatyajit@gmail.com?subject=Curve%20Fit%20Bench%20-%20equation%20request&amp;body=Equation%3A%20%0AReference%3A%20%0A">send it to us</a> with a reference and we will add it.</p>
+  </div>
+</section>
+</main>
+<footer class="site-foot">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <a class="brand" href="index.html"><img src="assets/img/logo.svg" alt="">Curve Fit Bench</a>
+        <p style="margin-top:12px;max-width:40ch">Least-squares curve fitting for physicists and materials scientists. Runs in your browser; your data never leaves your computer.</p>
+      </div>
+      <div><h4>Product</h4><a href="app/">Launch the bench</a><a href="features.html">Features</a><a href="models.html">Model library</a><a href="advanced.html">Advanced equations</a><a href="special.html">Special cases</a><a href="benchmark.html">Benchmark</a><a href="changelog.html">What’s new in 1.2</a></div>
+      <div><h4>Learn</h4><a href="docs.html">Documentation</a><a href="assets/curve-fit-bench-manual.pdf">Manual (PDF)</a><a href="about.html#cite">How to cite</a><a href="about.html#licence">Licence</a></div>
+      <div><h4>Work with us</h4><a href="plans.html">Plans &amp; licensing</a><a href="plans.html#sponsor">Sponsor development</a><a href="mailto:puhansatyajit@gmail.com?subject=Curve%20Fit%20Bench%20-%20custom%20model">Request a model</a><a href="about.html">About the authors</a></div>
+    </div>
+    <div class="foot-legal">
+      <span>© 2026 Shivani Malvi &amp; Satyajit Puhan. Free to use for research and teaching; modification and redistribution need written permission (<a href="about.html#licence">licence</a>).</span>
+      <span><a href="mailto:puhansatyajit@gmail.com">puhansatyajit@gmail.com</a></span>
+    </div>
+  </div>
+</footer>
+<script src="assets/advanced.js" defer></script>
+<script src="assets/site.js" defer></script>
+</body>
+</html>

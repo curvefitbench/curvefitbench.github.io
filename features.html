@@ -25,7 +25,7 @@
 <div class="topbar">
   <div class="wrap">
     <span>Developed by <a href="about.html"><b>Shivani Malvi</b> &amp; <b>Satyajit Puhan</b></a></span>
-    <span class="tb-r">Free for research &amp; teaching · no sign-up · nothing to install</span>
+    <span class="tb-r"><a href="changelog.html"><b>New: version 1.2</b></a> · Free for research &amp; teaching · no sign-up · nothing to install</span>
   </div>
 </div>
 <header class="site-head">
@@ -33,7 +33,7 @@
     <a class="brand" href="index.html"><img src="assets/img/logo.svg" alt="">Curve Fit Bench</a>
     <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
     <nav class="nav" id="site-nav" aria-label="Main">
-      <a href="index.html">Home</a><a href="features.html" aria-current="page">Features</a><a href="models.html">Models</a><a href="benchmark.html">Benchmark</a><a href="docs.html">Docs</a><a href="about.html">About</a>
+      <a href="index.html">Home</a><a href="features.html" aria-current="page">Features</a><a href="models.html">Models</a><a href="advanced.html">Advanced</a><a href="special.html">Special cases</a><a href="benchmark.html">Benchmark</a><a href="docs.html">Docs</a><a href="about.html">About</a>
       <a class="plans" href="plans.html">Plans &amp; licensing</a>
       <a class="btn btn-primary btn-sm" href="app/">Launch the bench</a>
     </nav>
@@ -66,6 +66,15 @@
         <ul class="ticks"><li>Components drawn separately on the plot</li><li>Parameters in your own units with error bars</li><li>Explorer and export work on it like any other model</li></ul>
       </div>
       <img class="shot" src="assets/img/complex-result.png" alt="Result card for an adaptive decomposition: formula, parameters with uncertainties and region-by-region fit quality" loading="lazy">
+    </div>
+    <div class="feature">
+      <div class="txt">
+        <span class="eyebrow">Error analysis · new in 1.2</span>
+        <h3>How sure is each number?</h3>
+        <p>The usual ± assumes a perfectly parabolic χ². The bench can check that: it moves each parameter, refits all the others, and reports where χ² has really risen by one. When the two sides differ you see it, together with which parameters are tied to each other.</p>
+        <ul class="ticks"><li>Errors on x and y together, by the effective-variance method</li><li>95% confidence band on the plot, p-value beside χ²</li><li>Result as a LaTeX table, a CSV, or a SciPy script that repeats the fit</li></ul>
+      </div>
+      <img class="shot" src="assets/img/errors.png" alt="Correlation matrix and asymmetric profile-likelihood errors for a fitted radioactive decay" loading="lazy">
     </div>
     <div class="feature">
       <div class="txt">
@@ -121,7 +130,7 @@
         <a class="brand" href="index.html"><img src="assets/img/logo.svg" alt="">Curve Fit Bench</a>
         <p style="margin-top:12px;max-width:40ch">Least-squares curve fitting for physicists and materials scientists. Runs in your browser; your data never leaves your computer.</p>
       </div>
-      <div><h4>Product</h4><a href="app/">Launch the bench</a><a href="features.html">Features</a><a href="models.html">Model library</a><a href="benchmark.html">Benchmark</a></div>
+      <div><h4>Product</h4><a href="app/">Launch the bench</a><a href="features.html">Features</a><a href="models.html">Model library</a><a href="advanced.html">Advanced equations</a><a href="special.html">Special cases</a><a href="benchmark.html">Benchmark</a><a href="changelog.html">What’s new in 1.2</a></div>
       <div><h4>Learn</h4><a href="docs.html">Documentation</a><a href="assets/curve-fit-bench-manual.pdf">Manual (PDF)</a><a href="about.html#cite">How to cite</a><a href="about.html#licence">Licence</a></div>
       <div><h4>Work with us</h4><a href="plans.html">Plans &amp; licensing</a><a href="plans.html#sponsor">Sponsor development</a><a href="mailto:puhansatyajit@gmail.com?subject=Curve%20Fit%20Bench%20-%20custom%20model">Request a model</a><a href="about.html">About the authors</a></div>
     </div>

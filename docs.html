@@ -25,7 +25,7 @@
 <div class="topbar">
   <div class="wrap">
     <span>Developed by <a href="about.html"><b>Shivani Malvi</b> &amp; <b>Satyajit Puhan</b></a></span>
-    <span class="tb-r">Free for research &amp; teaching · no sign-up · nothing to install</span>
+    <span class="tb-r"><a href="changelog.html"><b>New: version 1.2</b></a> · Free for research &amp; teaching · no sign-up · nothing to install</span>
   </div>
 </div>
 <header class="site-head">
@@ -33,7 +33,7 @@
     <a class="brand" href="index.html"><img src="assets/img/logo.svg" alt="">Curve Fit Bench</a>
     <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
     <nav class="nav" id="site-nav" aria-label="Main">
-      <a href="index.html">Home</a><a href="features.html">Features</a><a href="models.html">Models</a><a href="benchmark.html">Benchmark</a><a href="docs.html" aria-current="page">Docs</a><a href="about.html">About</a>
+      <a href="index.html">Home</a><a href="features.html">Features</a><a href="models.html">Models</a><a href="advanced.html">Advanced</a><a href="special.html">Special cases</a><a href="benchmark.html">Benchmark</a><a href="docs.html" aria-current="page">Docs</a><a href="about.html">About</a>
       <a class="plans" href="plans.html">Plans &amp; licensing</a>
       <a class="btn btn-primary btn-sm" href="app/">Launch the bench</a>
     </nav>
@@ -44,13 +44,13 @@
   <div class="wrap">
     <span class="eyebrow">Documentation</span>
     <h1>Using the bench.</h1>
-    <p class="lead">Everything you need for a first fit in five minutes. The full manual, with every model in the library, is a <a href="assets/curve-fit-bench-manual.pdf">162-page PDF</a>.</p>
+    <p class="lead">Everything you need for a first fit in five minutes. The full manual, with every model in the library, is a <a href="assets/curve-fit-bench-manual.pdf">164-page PDF</a>.</p>
   </div>
 </section>
 <section>
   <div class="wrap doc">
     <nav class="toc" aria-label="On this page">
-      <a href="#start">Quick start</a><a href="#data">Data format</a><a href="#modes">Fitting modes</a><a href="#equations">Writing equations</a><a href="#reading">Reading the result</a><a href="#adaptive">Adaptive decomposition</a><a href="#explorer">Parameter explorer</a><a href="#export">Figures &amp; export</a><a href="#cite">Citing</a>
+      <a href="#start">Quick start</a><a href="#data">Data format</a><a href="#modes">Fitting modes</a><a href="#equations">Writing equations</a><a href="#reading">Reading the result</a><a href="#errors">Errors in detail</a><a href="#xerr">Errors on x</a><a href="#adaptive">Adaptive decomposition</a><a href="#explorer">Parameter explorer</a><a href="#export">Figures &amp; export</a><a href="#cite">Citing</a>
     </nav>
     <div class="prose">
       <h2 id="start">Quick start</h2>
@@ -60,7 +60,7 @@
         <li>Read the best fit: the formula, parameters with uncertainties, reduced χ² and the region strip. Click any row in the ranking to see another model.</li>
       </ol>
       <h2 id="data">Data format</h2>
-      <p>Two columns are x and y. A third column is read as the uncertainty σ<sub>y</sub> — the bench asks before assuming — and a header row names the axes. Commas, tabs and spaces all work, and instrument files with a few text lines at the top are handled.</p>
+      <p>Two columns are x and y. A third column is read as the uncertainty σ<sub>y</sub> — the bench asks before assuming — and a header row names the axes. Commas, tabs, semicolons and spaces all work, files that write 1,5 for 1.5 are recognised, and instrument files with a few text lines at the top are handled.</p>
 <pre class="code"><span class="c"># temperature (K), resistivity (µΩ cm), sigma</span>
 T, rho, sigma
 2.0, 1.842, 0.004
@@ -79,12 +79,21 @@ A/(1+((x-x0)/g)^2) + b ; g&gt;0</pre>
       <h2 id="reading">Reading the result</h2>
       <p><b>Reduced χ²</b> (χ²/ν) is near 1 for a correct model when σ is given. Without σ, look at the <i>misfit</i>: how far the curve sits from the points in units of the point-to-point noise. The <b>runs z</b> flags residuals in long same-sign stretches, and the <b>by region</b> strip shows χ²/N in up to ten parts of the x range.</p>
       <div class="callout"><p>A green headline with an orange or red region means the model is right on average and wrong somewhere specific — look there first.</p></div>
+      <p>With σ given, <b>p</b> is the probability that a correct model would give a χ² at least this large by chance. Below about 0.01, doubt the model or the errors.</p>
+      <h2 id="errors">Errors in detail</h2>
+      <p>The ± beside each parameter comes from the covariance matrix. If you gave no σ, it is scaled by the scatter of the points about the curve. <b>Errors in detail</b> under the result adds two things: the correlation between parameters, and errors read from χ² itself, separately upwards and downwards. If those differ from the symmetric error, quote them instead. <b>95% band</b> above the plot shades where the true curve lies, provided the model is the right one.</p>
+      <h2 id="xerr">Errors on x</h2>
+      <p>Choose a column under <b>σ<sub>x</sub></b>, or name it <code>sigma_x</code>, <code>dx</code> or <code>x_err</code> and it is picked up by itself. The error is carried to y through the slope of the curve, σ² = σ<sub>y</sub>² + (f′σ<sub>x</sub>)². Under <b>My equations</b> the weights follow the parameters during the fit, which for a straight line reproduces York’s classic solution. The automatic search uses the slope of its best first-pass curve for every model, so for the number you publish, refit the chosen equation under <b>My equations</b>.</p>
+<pre class="code">x, sigma_x, y, sigma_y
+0.9, 0.03, 5.4, 0.75
+1.8, 0.04, 4.4, 0.50</pre>
       <h2 id="adaptive">Adaptive decomposition</h2>
       <p>It runs only when nothing else comes within the noise. The result is listed as <i>Adaptive decomposition: …</i> with its components; switch on <b>components</b> to draw them. Use it to read positions, widths and frequencies, then fit the named model that matches your mechanism. The <b>Best named physics model</b> card always shows the best library model alongside.</p>
       <h2 id="explorer">Parameter explorer</h2>
       <p>Below the ranking, pick a parameter, choose multiples of the fitted value or absolute values (<code>0.5, 1, 2</code> or <code>from:to:count</code>) and compare curves and χ²/ν. <b>Edit this plot</b> opens its own styling panel.</p>
       <h2 id="export">Figures &amp; export</h2>
       <p><b>Edit plot</b> controls titles, ranges, ticks, fonts, colours and the statistics box. <b>Only selected curve</b> hides everything but the model chosen in the ranking. PNG and PDF save at 3× resolution; <b>copy fitted y</b> puts the curve on your clipboard.</p>
+      <p><b>Copy LaTeX table</b> gives the parameters rounded to their errors, <b>save CSV</b> the data with curve, residuals and band, and <b>save Python script</b> a short program that repeats the fit with SciPy. The script is offered for library models and typed equations made of functions SciPy also has.</p>
       <h2 id="cite">Citing</h2>
       <p>If the bench helped your work, please cite it — citations are how we justify the time to keep improving it. See <a href="about.html#cite">About</a> for BibTeX.</p>
     </div>
@@ -98,7 +107,7 @@ A/(1+((x-x0)/g)^2) + b ; g&gt;0</pre>
         <a class="brand" href="index.html"><img src="assets/img/logo.svg" alt="">Curve Fit Bench</a>
         <p style="margin-top:12px;max-width:40ch">Least-squares curve fitting for physicists and materials scientists. Runs in your browser; your data never leaves your computer.</p>
       </div>
-      <div><h4>Product</h4><a href="app/">Launch the bench</a><a href="features.html">Features</a><a href="models.html">Model library</a><a href="benchmark.html">Benchmark</a></div>
+      <div><h4>Product</h4><a href="app/">Launch the bench</a><a href="features.html">Features</a><a href="models.html">Model library</a><a href="advanced.html">Advanced equations</a><a href="special.html">Special cases</a><a href="benchmark.html">Benchmark</a><a href="changelog.html">What’s new in 1.2</a></div>
       <div><h4>Learn</h4><a href="docs.html">Documentation</a><a href="assets/curve-fit-bench-manual.pdf">Manual (PDF)</a><a href="about.html#cite">How to cite</a><a href="about.html#licence">Licence</a></div>
       <div><h4>Work with us</h4><a href="plans.html">Plans &amp; licensing</a><a href="plans.html#sponsor">Sponsor development</a><a href="mailto:puhansatyajit@gmail.com?subject=Curve%20Fit%20Bench%20-%20custom%20model">Request a model</a><a href="about.html">About the authors</a></div>
     </div>
