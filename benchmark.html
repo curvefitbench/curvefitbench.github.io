@@ -43,16 +43,17 @@
   <div class="wrap">
     <span class="eyebrow">Benchmark</span>
     <h1>Tested where fitting tools fail.</h1>
-    <p class="lead">Ten deliberately hard datasets from a live conference demo, then a thousand random complex spectra with known truth. A correct model gives a reduced χ² near 1 and a curve closer to the truth than the noise.</p>
+    <p class="lead">Ten deliberately hard datasets from a live conference demo, then a thousand random datasets with known truth. A correct model gives a reduced χ² near 1 and a curve closer to the truth than the noise.</p>
   </div>
 </section>
 <section style="padding-top:clamp(32px,5vw,56px)">
   <div class="wrap">
     <div class="kpis">
-      <div class="kpi"><b>994 / 1000</b><span>random complex spectra fitted within the noise (χ²/ν &lt; 1.5); 964 below 1.25</span></div>
-      <div class="kpi"><b>999 / 1000</b><span>fits closer to the true noiseless curve than the noise itself</span></div>
-      <div class="kpi"><b>1.0 s</b><span>median time to build the model; 90 % within 5 s</span></div>
+      <div class="kpi"><b>969 / 1000</b><span>random datasets fitted within the noise (χ²/ν &lt; 1.5); 894 below 1.25</span></div>
+      <div class="kpi"><b>989 / 1000</b><span>fits closer to the true noiseless curve than the noise itself</span></div>
+      <div class="kpi"><b>5–20 s</b><span>typical full search on a laptop; hard spectra can take up to a minute</span></div>
     </div>
+    <p class="muted" style="margin-top:20px;max-width:75ch">Measured with version 1.2. Half the datasets follow one known law, and half are several peaks, steps and oscillations stacked on a background. The bench was given only the data, never the equation. No run crashed. In 31 cases the fit was worse than χ²/ν = 1.5, the worst 7.8 on a stack of six features. A good fit is not always the true law: another equation can sometimes describe the same points equally well.</p>
   </div>
 </section>
 <section class="paper">
